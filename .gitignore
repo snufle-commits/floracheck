@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/orders.db
+out/
+# озвучка набора пересоздаётся скриптом evaluation/make_audio.ps1
+evaluation/audio/
+evaluation/results/_*.log
+data/demo_orders.db
+data/orders_export.csv
+data/test.db
+out/
+
+.claude/

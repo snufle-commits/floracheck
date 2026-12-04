@@ -1,0 +1,10 @@
+aiogram>=3.20
+aiohttp>=3.9
+anthropic>=2.16
+faster-whisper>=1.2
+pydantic>=2.10
+python-dotenv>=1.0
+qrcode[pil]>=8.0
+rapidfuzz>=3.10
+reportlab>=4.2
+pytest>=8.0

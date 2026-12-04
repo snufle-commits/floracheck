@@ -1,0 +1,953 @@
+{
+  "summary": {
+    "cases": 30,
+    "items_precision": 0.971830985915493,
+    "items_recall": 0.8961038961038961,
+    "items_f1": 0.9324324324324325,
+    "items_exact": 0.7333333333333333,
+    "total_exact": 0.7333333333333333,
+    "orders_fully_correct": 0.7333333333333333,
+    "fields": {
+      "customer_name": 0.9666666666666667,
+      "customer_phone": 1.0,
+      "delivery_address": 0.9666666666666667,
+      "delivery_time": 1.0,
+      "card_text": 1.0
+    },
+    "parse_sec_median": 0.0020866499999101507,
+    "parse_sec_max": 0.004734299999654468,
+    "by_level": {
+      "простой": {
+        "cases": 6,
+        "orders_fully_correct": 1.0,
+        "items_exact": 1.0
+      },
+      "средний": {
+        "cases": 10,
+        "orders_fully_correct": 1.0,
+        "items_exact": 1.0
+      },
+      "правки": {
+        "cases": 4,
+        "orders_fully_correct": 0.75,
+        "items_exact": 0.75
+      },
+      "сложный": {
+        "cases": 10,
+        "orders_fully_correct": 0.3,
+        "items_exact": 0.3
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "level": "простой",
+      "parse_sec": 0.0029997999999977765,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 15,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 2,
+      "level": "простой",
+      "parse_sec": 0.0008633999996163766,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "ribbon": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 3,
+      "level": "простой",
+      "parse_sec": 0.0008526999999958207,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "tulip": 25
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 4,
+      "level": "простой",
+      "parse_sec": 0.00179889999981242,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_white": 11,
+        "eucalyptus": 3,
+        "wrap_film": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 5,
+      "level": "простой",
+      "parse_sec": 0.0017048999998223735,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_pink": 9,
+        "gypsophila": 2
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 6,
+      "level": "простой",
+      "parse_sec": 0.0016568000000916072,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "chrysanthemum": 5,
+        "ruscus": 1,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 7,
+      "level": "средний",
+      "parse_sec": 0.004734299999654468,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 15,
+        "eucalyptus": 3,
+        "wrap_kraft": 1,
+        "ribbon": 1,
+        "card": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Анна",
+        "customer_phone": null,
+        "delivery_address": "Ленина 5, квартира 12",
+        "delivery_time": "03.12, 18:00",
+        "card_text": "С днём рождения, мама"
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 8,
+      "level": "средний",
+      "parse_sec": 0.004036399999677087,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "tulip": 25,
+        "gypsophila": 5,
+        "hatbox": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Иван",
+        "customer_phone": "89123456789",
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 9,
+      "level": "средний",
+      "parse_sec": 0.0030219999998735148,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "pistachio": 3,
+        "ribbon": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Мария",
+        "customer_phone": null,
+        "delivery_address": "Пушкина 10",
+        "delivery_time": "02.12, 19:30",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 10,
+      "level": "средний",
+      "parse_sec": 0.003144300000712974,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 101,
+        "hatbox": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Ольга",
+        "customer_phone": null,
+        "delivery_address": "Садовую 3",
+        "delivery_time": "04.12, 17:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 11,
+      "level": "средний",
+      "parse_sec": 0.0033825999998953193,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "eustoma": 9,
+        "eucalyptus": 2,
+        "card": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Мира 25, квартира 4",
+        "delivery_time": "03.12, 12:00",
+        "card_text": "С юбилеем!"
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 12,
+      "level": "средний",
+      "parse_sec": 0.0020924999998896965,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "alstroemeria": 11,
+        "wrap_film": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Сергей",
+        "customer_phone": "+79051112233",
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 13,
+      "level": "средний",
+      "parse_sec": 0.002174899999772606,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_spray": 3,
+        "tulip": 7,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Лесную 8",
+        "delivery_time": "02.12, 20:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 14,
+      "level": "средний",
+      "parse_sec": 0.0030169000001478707,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_white": 15,
+        "ruscus": 1,
+        "wrap_kraft": 1,
+        "ribbon": 1,
+        "card": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Елена",
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": "Люблю тебя"
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 15,
+      "level": "средний",
+      "parse_sec": 0.0017231000001629582,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_spray": 11
+      },
+      "pred_unknown": 1,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 16,
+      "level": "средний",
+      "parse_sec": 0.0012632000007215538,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "ribbon": 1
+      },
+      "pred_unknown": 1,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 17,
+      "level": "правки",
+      "parse_sec": 0.0029293999996298226,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 17,
+        "wrap_kraft": 1,
+        "gypsophila": 2
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 18,
+      "level": "правки",
+      "parse_sec": 0.0017334000003756955,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "ribbon": 1,
+        "eucalyptus": 3
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 19,
+      "level": "правки",
+      "parse_sec": 0.0017585000005055917,
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "pred_lines": {
+        "tulip": 25,
+        "wrap_film": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 20,
+      "level": "правки",
+      "parse_sec": 0.0009228999997503706,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_white": 9,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Ленина 7",
+        "delivery_time": "03.12, 18:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 21,
+      "level": "сложный",
+      "parse_sec": 0.0029819000001225504,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "pred_lines": {
+        "rose_red": 1,
+        "eucalyptus": 3,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": false,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 22,
+      "level": "сложный",
+      "parse_sec": 0.0017174000004160916,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {},
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 23,
+      "level": "сложный",
+      "parse_sec": 0.0009166999998342362,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {},
+      "pred_unknown": 1,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 24,
+      "level": "сложный",
+      "parse_sec": 0.0017408999992767349,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "rose_red": 15
+      },
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 25,
+      "level": "сложный",
+      "parse_sec": 0.002080799999930605,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 15,
+        "eucalyptus": 3,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 26,
+      "level": "сложный",
+      "parse_sec": 0.0012993000000278698,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "alstroemeria": 5
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 27,
+      "level": "сложный",
+      "parse_sec": 0.00300379999953293,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "eustoma": 3
+      },
+      "pred_unknown": 1,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Дмитрий",
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 28,
+      "level": "сложный",
+      "parse_sec": 0.0030065000000831787,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "delivery": 1
+      },
+      "pred_unknown": 1,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": false,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Тридцать один тюльпан",
+        "delivery_time": "03.12, 14:00",
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 29,
+      "level": "сложный",
+      "parse_sec": 0.0021815999998580082,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "wrap_film": 1
+      },
+      "pred_unknown": 1,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 30,
+      "level": "сложный",
+      "parse_sec": 0.0025071999998544925,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "eucalyptus": 5,
+        "pistachio": 3,
+        "ruscus": 2,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    }
+  ]
+}

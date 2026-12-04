@@ -1,0 +1,1076 @@
+{
+  "summary": {
+    "cases": 30,
+    "items_precision": 0.9583333333333334,
+    "items_recall": 0.8961038961038961,
+    "items_f1": 0.9261744966442952,
+    "items_exact": 0.7666666666666667,
+    "total_exact": 0.7666666666666667,
+    "orders_fully_correct": 0.6,
+    "fields": {
+      "customer_name": 0.9666666666666667,
+      "customer_phone": 0.9666666666666667,
+      "delivery_address": 0.9,
+      "delivery_time": 0.9666666666666667,
+      "card_text": 0.9333333333333333
+    },
+    "parse_sec_median": 0.00265354999964984,
+    "parse_sec_max": 0.00497799999993731,
+    "by_level": {
+      "простой": {
+        "cases": 6,
+        "orders_fully_correct": 1.0,
+        "items_exact": 1.0
+      },
+      "средний": {
+        "cases": 10,
+        "orders_fully_correct": 0.5,
+        "items_exact": 1.0
+      },
+      "правки": {
+        "cases": 4,
+        "orders_fully_correct": 0.75,
+        "items_exact": 0.75
+      },
+      "сложный": {
+        "cases": 10,
+        "orders_fully_correct": 0.4,
+        "items_exact": 0.4
+      }
+    },
+    "wer": 0.16176470588235295,
+    "stt_sec_median": 1.7089582000003247
+  },
+  "rows": [
+    {
+      "id": 1,
+      "level": "простой",
+      "stt_sec": 1.5139795000004597,
+      "heard": "15 красных роз и крафт.",
+      "wer_errors": 0,
+      "wer_words": 5,
+      "parse_sec": 0.0024181999997381354,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 15,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 2,
+      "level": "простой",
+      "stt_sec": 1.5101574999998775,
+      "heard": "Семпионов, лента.",
+      "wer_errors": 2,
+      "wer_words": 3,
+      "parse_sec": 0.0018412999997963198,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "ribbon": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 3,
+      "level": "простой",
+      "stt_sec": 1.4568031999997402,
+      "heard": "25 тюльпанов",
+      "wer_errors": 0,
+      "wer_words": 2,
+      "parse_sec": 0.0009862999995675636,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "tulip": 25
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 4,
+      "level": "простой",
+      "stt_sec": 1.6739019999995435,
+      "heard": "11 белых роз, 3 эвкалипта, пленка.",
+      "wer_errors": 0,
+      "wer_words": 6,
+      "parse_sec": 0.0024898000001485343,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_white": 11,
+        "eucalyptus": 3,
+        "wrap_film": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 5,
+      "level": "простой",
+      "stt_sec": 1.705911100000776,
+      "heard": "Девять розовых роз и две ветки гипсофилы.",
+      "wer_errors": 0,
+      "wer_words": 7,
+      "parse_sec": 0.0014107999995758291,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_pink": 9,
+        "gypsophila": 2
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 6,
+      "level": "простой",
+      "stt_sec": 1.6794922999997652,
+      "heard": "5 хризантим, рускус, крафт.",
+      "wer_errors": 1,
+      "wer_words": 4,
+      "parse_sec": 0.0015444999999090214,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "chrysanthemum": 5,
+        "ruscus": 1,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 7,
+      "level": "средний",
+      "stt_sec": 2.769043299999794,
+      "heard": "Счёт для Анны, 15 красных роз, треевкалипта, крафт, лента. Доставка на Ленина 5, квартира 12, завтра к 6 вечера. Открытка, с днём рождения, мама.",
+      "wer_errors": 2,
+      "wer_words": 25,
+      "parse_sec": 0.00497799999993731,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 15,
+        "eucalyptus": 3,
+        "wrap_kraft": 1,
+        "ribbon": 1,
+        "card": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": false
+      },
+      "pred_fields": {
+        "customer_name": "Анна",
+        "customer_phone": null,
+        "delivery_address": "Ленина 5, квартира 12",
+        "delivery_time": "03.12, 18:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": false
+    },
+    {
+      "id": 8,
+      "level": "средний",
+      "stt_sec": 2.244732500000282,
+      "heard": "Для Ивана 25 тюльпанов и 5 веток гипсофилы в коробку, телефон 8 912 345 6789.",
+      "wer_errors": 2,
+      "wer_words": 16,
+      "parse_sec": 0.0039692999998806044,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "tulip": 25,
+        "gypsophila": 5,
+        "hatbox": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Иван",
+        "customer_phone": "89123456789",
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 9,
+      "level": "средний",
+      "stt_sec": 2.328729800000474,
+      "heard": "Чёт для Марии, Семпионов, три фисташки, лента. Доставка на пушке на 10 сегодня к 19 часов 30 минут.",
+      "wer_errors": 7,
+      "wer_words": 16,
+      "parse_sec": 0.004447499999514548,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "pistachio": 3,
+        "ribbon": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": false,
+        "delivery_time": false,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Мария",
+        "customer_phone": null,
+        "delivery_address": "Пушке , к 19:30",
+        "delivery_time": "02.12, 10:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": false
+    },
+    {
+      "id": 10,
+      "level": "средний",
+      "stt_sec": 2.1684103999996296,
+      "heard": "Заказ для Ольги, 101 красная роза в коробку. Доставка на садовую три послезавтрак пяти.",
+      "wer_errors": 2,
+      "wer_words": 15,
+      "parse_sec": 0.0032952000001387205,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 101,
+        "hatbox": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": false,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Ольга",
+        "customer_phone": null,
+        "delivery_address": "Садовую три",
+        "delivery_time": "04.12, 17:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": false
+    },
+    {
+      "id": 11,
+      "level": "средний",
+      "stt_sec": 2.278774099999282,
+      "heard": "9 эустом, 2 эвкалипта, открытка, с юбилеем. Доставка на миро 25, квартира 4, завтрак 12 часов.",
+      "wer_errors": 4,
+      "wer_words": 17,
+      "parse_sec": 0.004690300000220304,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "eustoma": 9,
+        "eucalyptus": 2,
+        "card": 1,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": false
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Миро 25, квартира 4",
+        "delivery_time": "03.12, 12:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": false
+    },
+    {
+      "id": 12,
+      "level": "средний",
+      "stt_sec": 2.008501399999659,
+      "heard": "Чёт для Сергея, 11 Альстромерий, пленка, телефон плюс 7905-112-233.",
+      "wer_errors": 6,
+      "wer_words": 12,
+      "parse_sec": 0.0027667999993354897,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "alstroemeria": 11,
+        "wrap_film": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": false,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Сергей",
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": false
+    },
+    {
+      "id": 13,
+      "level": "средний",
+      "stt_sec": 1.9380301999999574,
+      "heard": "Три кустовые розы и семь тюльпанов, доставка на лесную 8 к восьми вечера.",
+      "wer_errors": 0,
+      "wer_words": 13,
+      "parse_sec": 0.0025402999999641906,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_spray": 3,
+        "tulip": 7,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Лесную 8",
+        "delivery_time": "02.12, 20:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 14,
+      "level": "средний",
+      "stt_sec": 2.1649176999999327,
+      "heard": "Для Елены, 15 белых роз, рускус, крафт, лента, открытка с текстом «Люблю тебя».",
+      "wer_errors": 0,
+      "wer_words": 13,
+      "parse_sec": 0.003790800000388117,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_white": 15,
+        "ruscus": 1,
+        "wrap_kraft": 1,
+        "ribbon": 1,
+        "card": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Елена",
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": "Люблю тебя"
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 15,
+      "level": "средний",
+      "stt_sec": 1.7120052999998734,
+      "heard": "11 кустовых роз, три ранунку люса.",
+      "wer_errors": 2,
+      "wer_words": 5,
+      "parse_sec": 0.0020455000003494206,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_spray": 11
+      },
+      "pred_unknown": 1,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 16,
+      "level": "средний",
+      "stt_sec": 1.5525558999997884,
+      "heard": "5 гор тензии и лента",
+      "wer_errors": 2,
+      "wer_words": 4,
+      "parse_sec": 0.0011476000008769915,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "ribbon": 1
+      },
+      "pred_unknown": 1,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 17,
+      "level": "правки",
+      "stt_sec": 1.6755561999998463,
+      "heard": "15 красных роз, крафт, лента.",
+      "wer_errors": 0,
+      "wer_words": 5,
+      "parse_sec": 0.003574599999410566,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 17,
+        "wrap_kraft": 1,
+        "gypsophila": 2
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 18,
+      "level": "правки",
+      "stt_sec": 1.5073819999997795,
+      "heard": "Семпионов и лента.",
+      "wer_errors": 2,
+      "wer_words": 4,
+      "parse_sec": 0.003243700000894023,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "ribbon": 1,
+        "eucalyptus": 3
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 19,
+      "level": "правки",
+      "stt_sec": 1.5652508999992278,
+      "heard": "25 тюльпанов, пленка.",
+      "wer_errors": 0,
+      "wer_words": 3,
+      "parse_sec": 0.002401800000370713,
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "pred_lines": {
+        "tulip": 25,
+        "wrap_film": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 20,
+      "level": "правки",
+      "stt_sec": 1.461924799999906,
+      "heard": "Девять белых роз.",
+      "wer_errors": 0,
+      "wer_words": 3,
+      "parse_sec": 0.0014197000000422122,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_white": 9,
+        "delivery": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "Ленина 7",
+        "delivery_time": "03.12, 18:00",
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 21,
+      "level": "сложный",
+      "stt_sec": 2.0295993999998245,
+      "heard": "Так, значит, он не нужно 15 роз, красных, эвкалипта, штуки 3, всё в крафт.",
+      "wer_errors": 3,
+      "wer_words": 14,
+      "parse_sec": 0.0033592999998290907,
+      "tp": 1,
+      "fp": 2,
+      "fn": 2,
+      "pred_lines": {
+        "rose_red": 1,
+        "eucalyptus": 1,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": false,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 22,
+      "level": "сложный",
+      "stt_sec": 1.724469599999793,
+      "heard": "Сделай букет из полутора десятков красных роз.",
+      "wer_errors": 0,
+      "wer_words": 7,
+      "parse_sec": 0.0022264999997787527,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {},
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 23,
+      "level": "сложный",
+      "stt_sec": 1.6268207000002803,
+      "heard": "Две дюжины тюльпанов.",
+      "wer_errors": 0,
+      "wer_words": 3,
+      "parse_sec": 0.0009696000006442773,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {},
+      "pred_unknown": 1,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 24,
+      "level": "сложный",
+      "stt_sec": 1.6664190999999846,
+      "heard": "15 красных роз и столько же белых.",
+      "wer_errors": 0,
+      "wer_words": 7,
+      "parse_sec": 0.002196399999775167,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "rose_red": 15
+      },
+      "pred_unknown": 0,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 25,
+      "level": "сложный",
+      "stt_sec": 1.7640280999994502,
+      "heard": "15 красных роз, треевкалиптуса, крафт.",
+      "wer_errors": 3,
+      "wer_words": 6,
+      "parse_sec": 0.0029008999999859952,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_red": 15,
+        "eucalyptus": 3,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 26,
+      "level": "сложный",
+      "stt_sec": 1.6730902999997852,
+      "heard": "Семпионов и альстромерия 5 штук.",
+      "wer_errors": 3,
+      "wer_words": 6,
+      "parse_sec": 0.0028647999997701845,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "peony": 7,
+        "alstroemeria": 5
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 27,
+      "level": "сложный",
+      "stt_sec": 2.0128716999997778,
+      "heard": "Для Дмитрия букет в пастильных тонах, девять розовых роз и три эустомы, без ленты.",
+      "wer_errors": 1,
+      "wer_words": 14,
+      "parse_sec": 0.004235600000356499,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "rose_pink": 9,
+        "eustoma": 3
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": "Дмитрий",
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    },
+    {
+      "id": 28,
+      "level": "сложный",
+      "stt_sec": 2.184605599999486,
+      "heard": "Получатель Катя, адрес улица Гагарина, дом 15, квартира 3, отвезти завтра в 14 часов, 31 тюльпан.",
+      "wer_errors": 1,
+      "wer_words": 16,
+      "parse_sec": 0.003456999999798427,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "delivery": 1
+      },
+      "pred_unknown": 2,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": false,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": "31 тюльпан",
+        "delivery_time": "03.12, 14:00",
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 29,
+      "level": "сложный",
+      "stt_sec": 1.6806114999999409,
+      "heard": "Мне бы рос красных штук 20 и упаковать в пленку.",
+      "wer_errors": 1,
+      "wer_words": 10,
+      "parse_sec": 0.0013409999992290977,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pred_lines": {
+        "wrap_film": 1
+      },
+      "pred_unknown": 1,
+      "items_ok": false,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": false,
+      "all_ok": false
+    },
+    {
+      "id": 30,
+      "level": "сложный",
+      "stt_sec": 2.011418000000049,
+      "heard": "Эвкалипт 5 веток, фисташка 3 ветки, рускус 2 ветки, и крафт.",
+      "wer_errors": 0,
+      "wer_words": 11,
+      "parse_sec": 0.0033227999992959667,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "pred_lines": {
+        "eucalyptus": 5,
+        "pistachio": 3,
+        "ruscus": 2,
+        "wrap_kraft": 1
+      },
+      "pred_unknown": 0,
+      "items_ok": true,
+      "fields": {
+        "customer_name": true,
+        "customer_phone": true,
+        "delivery_address": true,
+        "delivery_time": true,
+        "card_text": true
+      },
+      "pred_fields": {
+        "customer_name": null,
+        "customer_phone": null,
+        "delivery_address": null,
+        "delivery_time": null,
+        "card_text": null
+      },
+      "total_ok": true,
+      "all_ok": true
+    }
+  ]
+}
