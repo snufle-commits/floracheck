@@ -2,18 +2,20 @@
 
     python -m flowercheck.demo                 # создаёт data/demo_orders.db
     $env:DB_PATH="data/demo_orders.db"; python -m flowercheck.web
+    python -m flowercheck.demo postgresql://…/flowercheck_demo   # в базу PostgreSQL (она должна быть пустой)
 
-Рабочая база data/orders.db не трогается. Заказы проходят тот же путь, что и настоящие:
+Рабочая база не трогается: в непустую базу PostgreSQL демо пишет только с флагом --replace. Заказы проходят тот же путь, что и настоящие:
 прайс → счёт → сохранение со статусами и историей.
 """
 
+import argparse
 import random
-import sys
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 from .catalog import Catalog
 from .config import ROOT
+from .db import is_postgres_url
 from .models import ParsedItem, ParsedOrder
 from .pricing import build_invoice
 from .storage import OrderStore
@@ -36,12 +38,23 @@ BOUQUETS = [  # (позиции, вес) — типовые букеты маг�
 HOURS = [9, 10, 11, 11, 12, 12, 13, 14, 15, 16, 17, 17, 18, 18, 19, 20]
 
 
-def generate(path: Path, days: int = 75, seed: int = 7) -> int:
+def generate(target: "Path | str", days: int = 75, seed: int = 7, replace: bool = False) -> int:
+    """target — файл SQLite (пересоздаётся) или адрес PostgreSQL (пустая база или replace=True)."""
     rnd = random.Random(seed)
     catalog = Catalog.load(ROOT / "data" / "price_list.csv")
-    if path.exists():
-        path.unlink()
-    store = OrderStore(path)
+    if is_postgres_url(target):
+        store = OrderStore(target)
+        if store.db.fetchone("SELECT COUNT(*) FROM orders")[0]:
+            if not replace:
+                raise SystemExit("В этой базе уже есть заказы. Демо пишется только в пустую базу "
+                                 "(или с флагом --replace, который удалит все заказы)")
+            with store.db.transaction():
+                store.db.execute("TRUNCATE status_history, orders RESTART IDENTITY")
+    else:
+        path = Path(target)
+        if path.exists():
+            path.unlink()
+        store = OrderStore(path)
     regulars = rnd.sample(NAMES, 4)  # постоянные клиенты заказывают чаще
     today = date.today()
     count = 0
@@ -102,5 +115,11 @@ def _advance(store: OrderStore, oid: int, created: datetime, back: int, delivery
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "demo_orders.db"
-    print(f"Создано заказов: {generate(target)} → {target}")
+    cli = argparse.ArgumentParser(prog="python -m flowercheck.demo", description="Демо-база заказов")
+    cli.add_argument("target", nargs="?", default=str(ROOT / "data" / "demo_orders.db"),
+                     help="файл SQLite или адрес postgresql://… (по умолчанию data/demo_orders.db)")
+    cli.add_argument("--replace", action="store_true", help="очистить непустую базу PostgreSQL")
+    args = cli.parse_args()
+    target = args.target if is_postgres_url(args.target) else Path(args.target)
+    shown = "PostgreSQL" if is_postgres_url(args.target) else target
+    print(f"Создано заказов: {generate(target, replace=args.replace)} → {shown}")

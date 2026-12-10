@@ -1,19 +1,17 @@
-"""Тесты веб-панели: аналитика за период, API, пароль, выгрузка."""
+"""Тесты веб-панели: аналитика за период, API заказов по ролям, выгрузка."""
 
 import asyncio
-import base64
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pytest
-from aiohttp.test_utils import TestClient, TestServer
-
+from conftest import add_user, login_as, start
 from flowercheck.catalog import Catalog
 from flowercheck.demo import generate
 from flowercheck.parsers.rules import RulesParser
 from flowercheck.pricing import build_invoice
 from flowercheck.storage import OrderStore
-from flowercheck.web import _authorized, make_app, period_range
+from flowercheck.web import make_app, period_range
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = date.today()
@@ -25,8 +23,8 @@ def catalog():
 
 
 @pytest.fixture
-def store(tmp_path, catalog):
-    store = OrderStore(tmp_path / "orders.db")
+def store(db_target, catalog):
+    store = OrderStore(db_target("orders"))
 
     def add(text, days_ago=0, hour=12):
         invoice = build_invoice(RulesParser(catalog).parse(text, TODAY), catalog)
@@ -72,41 +70,30 @@ def test_analytics(store):
     assert month["kpi"]["orders"] == 3
 
 
-def test_analytics_empty(tmp_path):
-    s = OrderStore(tmp_path / "empty.db").analytics(None, TODAY)
+def test_analytics_empty(db_target):
+    s = OrderStore(db_target("empty")).analytics(None, TODAY)
     assert s["kpi"]["orders"] == 0 and s["kpi"]["avg_check"] == 0 and len(s["by_day"]) == 1
 
 
-def test_demo_data(tmp_path):
-    path = tmp_path / "demo.db"
-    count = generate(path, days=14)
-    store = OrderStore(path)
+def test_demo_data(db_target):
+    target = db_target("demo")
+    count = generate(target, days=14)
+    store = OrderStore(target)
     s = store.analytics(TODAY - timedelta(days=13), TODAY)
     assert count > 20 and s["kpi"]["orders"] + s["kpi"]["cancelled"] == count
     assert s["by_status"]["done"] > 0 and s["top_items"]
 
 
-def test_password():
-    header = "Basic " + base64.b64encode("любой:секрет".encode()).decode()
-    assert _authorized(header, "секрет")
-    assert not _authorized(header, "другой") and not _authorized("", "секрет")
-    assert not _authorized("Basic !!!", "секрет")
-
-
-async def _client(app):
-    client = TestClient(TestServer(app))
-    await client.start_server()
-    return client
-
-
-def test_api(store):
+def test_api(store, auth):
     oid = store.add("Для Анны семь пионов, доставка на Ленина 5 сегодня к 18:00, открытка: С любовью",
                     days_ago=1)  # оформлен вчера, статус меняется сейчас — история идёт по времени
     store.set_status(oid, "assembling", "Ольга")
+    add_user(auth, "manager", "manager")
 
     async def run():
-        client = await _client(make_app(store))
+        client = await start(make_app(store, auth))
         try:
+            await login_as(client, "manager")
             page = await client.get("/")
             assert page.status == 200 and "Флорачек" in await page.text()
             assert page.headers["Cache-Control"] == "no-store"
@@ -137,13 +124,15 @@ def test_api(store):
     asyncio.run(run())
 
 
-def test_api_requires_password(store):
+def test_api_requires_login(store, auth):
     async def run():
-        client = await _client(make_app(store, password="секрет"))
+        client = await start(make_app(store, auth))
         try:
-            assert (await client.get("/api/stats")).status == 401
-            auth = {"Authorization": "Basic " + base64.b64encode("x:секрет".encode()).decode()}
-            assert (await client.get("/api/stats", headers=auth)).status == 200
+            for path in ("/api/stats", "/api/orders", "/api/today", "/api/orders/1", "/export.csv"):
+                r = await client.get(path)
+                assert r.status == 401 and (await r.json())["code"] == "unauthorized", path
+            page = await client.get("/", allow_redirects=False)
+            assert page.status == 302 and page.headers["Location"] == "/login?next=/"
         finally:
             await client.close()
 

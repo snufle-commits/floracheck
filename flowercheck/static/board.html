@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Флорачек · Доска заказов</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body class="booting">
+<header>
+  <div class="bar">
+    <div class="brand"><span class="logo">🌷</span><div>Флорачек<small>Доска заказов</small></div></div>
+    <div class="tools" id="user"></div>
+  </div>
+  <div class="bar sub">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Поиск: №, клиент, телефон, адрес, состав" aria-label="Поиск по заказам">
+      <label class="chk"><input type="checkbox" id="fUnpaid"> не оплачены</label>
+      <label class="chk"><input type="checkbox" id="fToday"> к выдаче сегодня</label>
+    </div>
+    <div class="tools">
+      <span class="hint">Выполненные и отменённые за</span>
+      <div class="mini-seg" id="days" role="group" aria-label="Период для завершённых">
+        <button data-d="1">сегодня</button><button data-d="7" aria-pressed="true">7 дней</button><button data-d="30">30 дней</button>
+      </div>
+      <span class="updated" id="updated"></span>
+      <button class="btn" id="refresh" title="Обновить">↻</button>
+    </div>
+  </div>
+</header>
+
+<main class="board-main">
+  <div class="notice err" id="error" hidden role="alert"></div>
+  <p class="hint board-help">Перетащите карточку в другую колонку, чтобы сменить статус, или откройте её и выберите переход. Изменения сразу видят бот и общий чат.</p>
+  <div class="kanban" id="kanban"></div>
+</main>
+
+<div id="drawerRoot">
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" aria-label="Карточка заказа"></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/session.js" defer></script>
+<script src="/static/board.js" defer></script>
+</body>
+</html>

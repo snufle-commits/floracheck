@@ -4,27 +4,37 @@
     python -m flowercheck.web
 и открывается в браузере: http://127.0.0.1:8080
 
-Панель только читает базу. По умолчанию она доступна лишь с этого компьютера;
-чтобы открыть её с телефона в сети магазина, укажите WEB_HOST=0.0.0.0 и WEB_PASSWORD.
+Вход — по логину и паролю сотрудника (JWT, см. auth.py), права зависят от роли:
+флорист видит заказы, менеджер — ещё и выручку с выгрузкой, администратор — ещё и сотрудников.
+Защитный слой (заголовки, проверка входных данных, CSRF) — в security.py.
 """
 
 import asyncio
-import base64
-import hmac
 import logging
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import aiohttp
 from aiohttp import web
 
+from html import escape
+
+from .ai import AIUnavailable, QwenAnalyst, summary
+from .auth import USER, Auth, public, requires
 from .config import Config, load_config
 from .invoice_pdf import CURRENCY
-from .storage import STATUSES, OrderStore, delivery_slot
+from .security import (CLIENT_MAX_SIZE, JSON_BODY, ApiError, apply_headers, input_guard, json_response,
+                       origin_guard, security_headers)
+from .storage import STATUSES, OrderStore, StatusConflict, delivery_slot
+from .users import can
+from .validation import AnalyzeIn, FieldErrors, PaidChange, StatusChange
 from .whatsapp import normalize_phone, wa_link
 
 log = logging.getLogger("flowercheck.web")
-PAGE = Path(__file__).resolve().parent / "static" / "dashboard.html"
+STATIC = Path(__file__).resolve().parent / "static"
+AUTH = web.AppKey("auth", Auth)
 PERIODS = {"today": 0, "7": 6, "30": 29, "90": 89}
+PERIOD_LABELS = {"today": "сегодня", "7": "7 дней", "30": "30 дней", "90": "90 дней", "all": "всё время"}
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 
@@ -78,82 +88,201 @@ def _whatsapp(order: dict) -> str | None:
     return wa_link(phone, f"Здравствуйте{', ' + name if name else ''}! Пишу по вашему заказу №{order['id']}.")
 
 
-def make_app(store: OrderStore, password: str | None = None) -> web.Application:
-    @web.middleware
-    async def guard(request: web.Request, handler):
-        if password and not _authorized(request.headers.get("Authorization", ""), password):
-            return web.Response(status=401, text="Нужен пароль панели",
-                                headers={"WWW-Authenticate": 'Basic realm="Florachek", charset="UTF-8"'})
-        response = await handler(request)
-        response.headers["Cache-Control"] = "no-store"  # в панели персональные данные клиентов
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        return response
+class TelegramNotifier:
+    """Смены статусов на сайте приходят в Telegram — автору заказа и в общий чат, как из бота."""
 
-    async def page(_):
-        return web.FileResponse(PAGE)
+    def __init__(self, token: str, shop_chat_id: int | None):
+        self._url = f"https://api.telegram.org/bot{token}/sendMessage"
+        self.shop_chat_id = shop_chat_id
 
+    async def send(self, order: dict, text: str):
+        targets = {order["chat_id"], self.shop_chat_id} - {None}
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10)) as s:
+                for chat in targets:
+                    async with s.post(self._url, json={"chat_id": chat, "text": text, "parse_mode": "HTML"}) as r:
+                        if r.status != 200:
+                            log.warning("Telegram не принял уведомление в чат %s: %s", chat, r.status)
+        except (aiohttp.ClientError, TimeoutError) as e:  # нет интернета — статус всё равно сохранён
+            log.warning("Не удалось отправить уведомление в Telegram: %s", type(e).__name__)
+
+
+def _form(model, data):
+    try:
+        return model.parse(data)
+    except FieldErrors as e:
+        raise ApiError(422, "Проверьте данные", "validation", fields=e.fields)
+
+
+def make_app(store: OrderStore, auth: Auth, notifier: TelegramNotifier | None = None,
+             analyst: QwenAnalyst | None = None) -> web.Application:
+    """Порядок middleware важен: заголовки и ошибки → проверка ввода → Origin → вход и права."""
+    ai_busy = asyncio.Lock()  # модель на видеокарте одна — анализы по очереди
+    background: set[asyncio.Task] = set()
+
+    def tell(order: dict, text: str):
+        if notifier:
+            task = asyncio.create_task(notifier.send(order, text))
+            background.add(task)
+            task.add_done_callback(background.discard)
+
+    def page(name: str, rule):
+        async def handler(_):
+            return web.FileResponse(STATIC / name)
+        return rule(handler)
+
+    @requires("analytics:read")
     async def stats(request):
         start, end = period_range(request.query.get("period"))
         data = await asyncio.to_thread(store.analytics, start, end)
-        return web.json_response({**data, "currency": CURRENCY["symbol"]})
+        return json_response({**data, "currency": CURRENCY["symbol"]})
 
+    @requires("orders:read")
     async def orders(request):
         start, end = period_range(request.query.get("period"))
         rows = await asyncio.to_thread(store.between, start, end)
-        return web.json_response([order_json(o) for o in rows])
+        return json_response([order_json(o) for o in rows])
 
+    @requires("orders:read")
     async def today(_):
         rows = await asyncio.to_thread(store.for_day, date.today())
-        return web.json_response([order_json(o) for o in rows])
+        return json_response([order_json(o) for o in rows])
 
+    @requires("orders:read")
     async def one(request):
-        try:
-            order_id = int(request.match_info["id"])
-        except ValueError:
-            raise web.HTTPNotFound()
+        order_id = int(request.match_info["id"])  # маршрут пропускает только цифры
         order = await asyncio.to_thread(store.get, order_id)
         if order is None:
-            raise web.HTTPNotFound()
-        return web.json_response(order_json(order, await asyncio.to_thread(store.history, order_id)))
+            raise ApiError(404, f"Заказа №{order_id} нет", "not_found")
+        return json_response(order_json(order, await asyncio.to_thread(store.history, order_id)))
 
+    @requires("orders:read")
+    async def board(request):
+        days = {"1": 1, "7": 7, "30": 30}.get(request.query.get("days", "7"), 7)
+        rows = await asyncio.to_thread(store.board, days)
+        return json_response([order_json(o) for o in rows])
+
+    def _order_id(request) -> int:
+        return int(request.match_info["id"])  # маршрут пропускает только цифры
+
+    @requires("orders:update")
+    async def change_status(request):
+        data = _form(StatusChange, request[JSON_BODY])
+        user = request[USER]
+        if "cancelled" in (data.status, data.expected) and not can(user.role, "orders:cancel"):
+            raise ApiError(403, "Отменить заказ или вернуть отменённый может только менеджер", "forbidden")
+        if data.status == data.expected:
+            raise ApiError(400, "Заказ уже в этом статусе", "same_status")
+        try:
+            order = await asyncio.to_thread(store.set_status, _order_id(request), data.status,
+                                            f"{user.full_name} (сайт)", expected=data.expected)
+        except KeyError:
+            raise ApiError(404, "Заказ не найден", "not_found")
+        except StatusConflict as e:
+            raise ApiError(409, f"Заказ уже передвинули: сейчас «{STATUSES[e.order['status']]}»", "conflict",
+                           order=order_json(e.order))
+        tell(order, f"№{order['id']} · {escape(order['customer'] or '—')} → <b>{STATUSES[order['status']]}</b>"
+                    f" ({escape(user.full_name)}, сайт)")
+        return json_response(order_json(order, await asyncio.to_thread(store.history, order["id"])))
+
+    @requires("orders:update")
+    async def change_paid(request):
+        data = _form(PaidChange, request[JSON_BODY])
+        user = request[USER]
+        try:
+            order = await asyncio.to_thread(store.set_paid, _order_id(request), data.paid, f"{user.full_name} (сайт)")
+        except KeyError:
+            raise ApiError(404, "Заказ не найден", "not_found")
+        tell(order, f"№{order['id']} · {escape(order['customer'] or '—')} — "
+                    f"{'💰 оплачен' if order['paid'] else 'оплата снята'} ({escape(user.full_name)}, сайт)")
+        return json_response(order_json(order, await asyncio.to_thread(store.history, order["id"])))
+
+    @requires("ai:analyze")
+    async def ai_status(_):
+        if analyst is None:
+            return json_response({"ready": False, "reason": "ИИ-анализ выключен"})
+        return json_response(await analyst.status())
+
+    @requires("ai:analyze")
+    async def ai_analyze(request):
+        if analyst is None:
+            raise ApiError(503, "ИИ-анализ выключен", "ai_off")
+        data = _form(AnalyzeIn, request[JSON_BODY] or {})
+        if ai_busy.locked():
+            raise ApiError(429, "Модель уже готовит анализ — подождите несколько секунд", "ai_busy")
+        async with ai_busy:
+            start, end = period_range(data.period)
+            stats = await asyncio.to_thread(store.analytics, start, end)
+            if not stats["kpi"]["orders"]:
+                raise ApiError(400, "За этот период нет заказов — анализировать нечего", "no_data")
+            text = summary(stats, CURRENCY["symbol"], PERIOD_LABELS[data.period])
+            chunks = analyst.analyze(text)
+            try:
+                first = await anext(chunks)  # ошибку Ollama показываем обычным JSON, пока ответ не начат
+            except AIUnavailable as e:
+                raise ApiError(503, str(e), "ai_unavailable")
+            except StopAsyncIteration:
+                first = ""
+            response = web.StreamResponse(headers={"Content-Type": "text/plain; charset=utf-8",
+                                                   "X-Accel-Buffering": "no"})
+            apply_headers(response, request)
+            await response.prepare(request)
+            await response.write(first.encode())
+            try:
+                async for piece in chunks:
+                    await response.write(piece.encode())
+            except AIUnavailable as e:
+                await response.write(f"\n\n⚠ {e}".encode())
+            await response.write_eof()
+            return response
+
+    @requires("orders:export")
     async def export(_):
-        path = store.path.parent / "orders_export.csv"
-        await asyncio.to_thread(store.export_csv, path)
+        body = await asyncio.to_thread(store.export_bytes)
         name = f"orders_{datetime.now():%Y-%m-%d}.csv"
-        return web.FileResponse(path, headers={"Content-Disposition": f'attachment; filename="{name}"'})
+        return web.Response(body=body, content_type="text/csv", charset="utf-8",
+                            headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
-    app = web.Application(middlewares=[guard])
+    app = web.Application(middlewares=[security_headers, input_guard, origin_guard, auth.middleware],
+                          client_max_size=CLIENT_MAX_SIZE)
+    app[AUTH] = auth
     app.add_routes([
-        web.get("/", page),
+        web.get("/", page("dashboard.html", requires("orders:read", page=True))),
+        web.get("/board", page("board.html", requires("orders:read", page=True))),
+        web.get("/login", page("login.html", public)),
+        web.get("/register", page("register.html", public)),
+        web.get("/admin/users", page("users.html", requires("users:manage", page=True))),
+        web.static("/static", STATIC / "assets", follow_symlinks=False),
+        *auth.routes(),
         web.get("/api/stats", stats),
         web.get("/api/orders", orders),
         web.get("/api/today", today),
-        web.get("/api/orders/{id}", one),
+        web.get(r"/api/orders/{id:\d{1,9}}", one),
+        web.get("/api/board", board),
+        web.post(r"/api/orders/{id:\d{1,9}}/status", change_status),
+        web.post(r"/api/orders/{id:\d{1,9}}/paid", change_paid),
+        web.get("/api/ai/status", ai_status),
+        web.post("/api/ai/analyze", ai_analyze),
         web.get("/export.csv", export),
     ])
     return app
-
-
-def _authorized(header: str, password: str) -> bool:
-    """HTTP Basic: логин любой, проверяется только пароль (сравнение за постоянное время)."""
-    if not header.startswith("Basic "):
-        return False
-    try:
-        _, _, given = base64.b64decode(header[6:]).decode("utf-8").partition(":")
-    except (ValueError, UnicodeDecodeError):
-        return False
-    return hmac.compare_digest(given.encode(), password.encode())
 
 
 async def start_dashboard(store: OrderStore, config: Config) -> web.AppRunner | None:
     """Запускает панель в том же процессе (для бота). Возвращает runner или None, если панель выключена."""
     if not config.web_port:
         return None
-    if config.web_host not in LOCAL_HOSTS and not config.web_password:
-        log.error("Панель не запущена: WEB_HOST=%s открывает её в сети — задайте WEB_PASSWORD", config.web_host)
+    try:
+        auth = Auth.from_config(config, me_extra=lambda: {"currency": CURRENCY["symbol"]})
+    except ValueError as e:  # слишком короткий JWT_SECRET
+        log.error("Панель не запущена: %s", e)
         return None
-    runner = web.AppRunner(make_app(store, config.web_password), access_log=None)
+    if config.web_host not in LOCAL_HOSTS and config.cookie_secure not in ("1", "true", "yes"):
+        log.warning("Панель открыта в сети по HTTP: пароли и токены идут открытым текстом. "
+                    "Для работы вне магазина поставьте HTTPS-прокси и COOKIE_SECURE=1")
+    notifier = TelegramNotifier(config.telegram_token, config.shop_chat_id) if config.telegram_token else None
+    analyst = QwenAnalyst(config.ollama_url, config.qwen_model)
+    runner = web.AppRunner(make_app(store, auth, notifier, analyst), access_log=None)
     await runner.setup()
     try:
         await web.TCPSite(runner, config.web_host, config.web_port).start()
@@ -163,6 +292,9 @@ async def start_dashboard(store: OrderStore, config: Config) -> web.AppRunner | 
         return None
     shown = "127.0.0.1" if config.web_host in ("0.0.0.0", "::") else config.web_host
     log.info("📊 Панель аналитики: http://%s:%s", shown, config.web_port)
+    if await asyncio.to_thread(auth.users.count) == 0:
+        log.info("Сотрудников ещё нет: откройте http://127.0.0.1:%s/register — первый станет администратором",
+                 config.web_port)
     return runner
 
 
@@ -170,7 +302,9 @@ async def _serve():
     config = load_config()
     from .service import load_shop  # валюта магазина из shop.json
     load_shop(config.shop_file)
-    runner = await start_dashboard(OrderStore(config.db_path), config)
+    store = OrderStore(config.database_url or config.db_path)
+    log.info("База заказов: %s", "PostgreSQL" if store.db.postgres else config.db_path)
+    runner = await start_dashboard(store, config)
     if runner is None:
         raise SystemExit(1)
     try:

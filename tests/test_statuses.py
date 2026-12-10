@@ -23,8 +23,8 @@ def catalog():
 
 
 @pytest.fixture
-def store(tmp_path):
-    return OrderStore(tmp_path / "orders.db")
+def store(db_target):
+    return OrderStore(db_target("orders"))
 
 
 def make(store, catalog, text, when=None):

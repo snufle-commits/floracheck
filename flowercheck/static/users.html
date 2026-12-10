@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Флорачек · Сотрудники</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body class="booting">
+<header>
+  <div class="bar">
+    <div class="brand"><span class="logo">🌷</span><div>Флорачек<small>Сотрудники и доступ</small></div></div>
+    <div class="tools"><a class="btn" href="/">← Панель заказов</a></div>
+    <div class="tools" id="user"></div>
+  </div>
+</header>
+
+<main>
+  <div class="notice err" id="error" hidden role="alert"></div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Сотрудники <span class="hint" id="count"></span></h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Фильтр">
+        <button data-f="pending" aria-pressed="true">Ждут подтверждения <span class="badge" id="pendingBadge" hidden></span></button>
+        <button data-f="all" aria-pressed="false">Все</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="people-table">
+        <thead><tr><th>Сотрудник</th><th>Телефон</th><th>Роль</th><th>Статус</th><th>Создан</th><th>Последний вход</th><th>Действия</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Что может каждая роль</h2><span class="hint">права проверяет сервер на каждом запросе</span></div>
+    <div class="matrix">
+      <div class="role-card"><b class="role-florist">🌷 Флорист</b><ul><li>доска «Сегодня к выдаче»</li><li>список заказов и карточка заказа</li></ul></div>
+      <div class="role-card"><b class="role-manager">📊 Менеджер</b><ul><li>всё, что у флориста</li><li>выручка, графики, клиенты</li><li>выгрузка в Excel</li></ul></div>
+      <div class="role-card"><b class="role-admin">🛡 Администратор</b><ul><li>всё, что у менеджера</li><li>подтверждение заявок, роли</li><li>блокировка и удаление</li></ul></div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/session.js" defer></script>
+<script src="/static/users.js" defer></script>
+</body>
+</html>

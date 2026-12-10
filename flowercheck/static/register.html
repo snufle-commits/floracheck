@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Флорачек · Регистрация сотрудника</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="aside">
+    <i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i>
+    <div class="brand"><span class="logo">🌷</span>Флорачек</div>
+    <h1>Рабочее место команды цветочного магазина</h1>
+    <p>Каждый сотрудник видит то, что нужно для его работы. Права проверяет сервер на каждом запросе.</p>
+    <ul class="roles">
+      <li><span>🌷</span><span><b>Флорист</b><small>Доска заказов на сегодня, состав букетов, открытки и адреса доставки</small></span></li>
+      <li><span>📊</span><span><b>Менеджер</b><small>Всё, что у флориста, плюс выручка, аналитика, клиенты и выгрузка в Excel</small></span></li>
+      <li><span>🛡</span><span><b>Администратор</b><small>Полный доступ: подтверждает заявки, меняет роли и блокирует учётные записи</small></span></li>
+    </ul>
+    <div class="secure">🔒 Вход по JWT, пароли хранятся только в виде хэша scrypt</div>
+  </aside>
+
+  <main class="main">
+    <div class="card wide" id="formCard">
+      <h2>Регистрация сотрудника</h2>
+      <p class="lead">Заполните анкету — администратор магазина подтвердит доступ.</p>
+
+      <form id="form" method="post" novalidate>
+        <div class="note" id="setupNote" role="status"></div>
+
+        <div class="field">
+          <label for="full_name">ФИО</label>
+          <div class="control"><input id="full_name" name="full_name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Айгерим Сапарова" aria-describedby="full_name-err"></div>
+          <div class="err" id="full_name-err"></div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="username">Логин</label>
+            <div class="control"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}" placeholder="aigerim" aria-describedby="username-hint username-err"></div>
+            <div class="hint" id="username-hint">латиница, цифры, точка, дефис, _</div>
+            <div class="err" id="username-err"></div>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон <span class="opt">необязательно</span></label>
+            <div class="control"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="+7 701 123 45 67" aria-describedby="phone-err"></div>
+            <div class="err" id="phone-err"></div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="password">Пароль</label>
+            <div class="control has-toggle">
+              <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="password-rules password-err">
+              <button class="toggle" type="button" data-for="password" aria-label="Показать пароль" aria-pressed="false"></button>
+            </div>
+            <div class="meter" id="meter" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="err" id="password-err"></div>
+          </div>
+          <div class="field">
+            <label for="password2">Повторите пароль</label>
+            <div class="control has-toggle">
+              <input id="password2" name="password2" type="password" autocomplete="new-password" required maxlength="128" aria-describedby="password2-err">
+              <button class="toggle" type="button" data-for="password2" aria-label="Показать пароль" aria-pressed="false"></button>
+            </div>
+            <div class="err" id="password2-err"></div>
+          </div>
+        </div>
+        <ul class="rules" id="password-rules" aria-label="Требования к паролю">
+          <li data-rule="length">не короче 8 символов</li>
+          <li data-rule="letter">буква</li>
+          <li data-rule="digit">цифра</li>
+          <li data-rule="login">без логина внутри</li>
+        </ul>
+
+        <fieldset>
+          <legend class="legend">Роль в магазине</legend>
+          <div class="roles-pick" role="radiogroup">
+            <div class="role-opt" data-role="florist">
+              <input type="radio" name="role" id="role-florist" value="florist" checked>
+              <label for="role-florist"><span class="ic">🌷</span><b>Флорист</b><small>Заказы на сегодня и состав букетов</small></label>
+            </div>
+            <div class="role-opt" data-role="manager">
+              <input type="radio" name="role" id="role-manager" value="manager">
+              <label for="role-manager"><span class="ic">📊</span><b>Менеджер</b><small>Плюс выручка, аналитика и выгрузка</small></label>
+            </div>
+            <div class="role-opt" data-role="admin">
+              <input type="radio" name="role" id="role-admin" value="admin">
+              <label for="role-admin"><span class="ic">🛡</span><b>Администратор</b><small>Плюс управление сотрудниками</small></label>
+            </div>
+          </div>
+          <div class="err" id="role-err"></div>
+        </fieldset>
+
+        <div class="note error" id="formError" role="alert"></div>
+
+        <button class="submit" id="submit" type="submit">Отправить заявку</button>
+      </form>
+      <p class="foot">Уже есть учётная запись? <a href="/login">Войти</a></p>
+    </div>
+
+    <div class="card" id="doneCard" hidden>
+      <div class="done" role="status">
+        <div class="big">📨</div>
+        <h2>Заявка отправлена</h2>
+        <p id="doneText"></p>
+        <a class="submit" href="/login">Перейти ко входу</a>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/static/session.js" defer></script>
+<script src="/static/auth.js" defer></script>
+</body>
+</html>

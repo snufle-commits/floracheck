@@ -20,14 +20,22 @@ class Config:
     whisper_device: str
     price_list: Path
     shop_file: Path
-    db_path: Path
+    db_path: Path  # файл SQLite — если DATABASE_URL не задан
     out_dir: Path
     manager_ids: frozenset[int] = frozenset()  # пусто — менеджеры все (удобно для демо)
     staff_ids: frozenset[int] = frozenset()  # пусто — ботом может пользоваться любой
     shop_chat_id: int | None = None  # общий чат магазина для новых заказов и статусов
     web_host: str = "127.0.0.1"  # веб-панель аналитики; 0.0.0.0 — доступ из локальной сети
     web_port: int = 8080  # 0 — не запускать панель вместе с ботом
-    web_password: str | None = None  # пароль панели (логин любой); обязателен, если панель видна в сети
+    database_url: str | None = None  # postgresql://… — заказы и сотрудники в PostgreSQL (Docker)
+    users_db: Path = ROOT / "data" / "users.db"  # сотрудники панели в SQLite (без DATABASE_URL)
+    jwt_secret: str | None = None  # ключ подписи JWT; пусто — создаётся случайный в data/.jwt_secret
+    jwt_access_minutes: int = 15
+    jwt_refresh_days: int = 7
+    cookie_secure: str = "auto"  # auto — флаг Secure при HTTPS; 1 — всегда (панель за HTTPS-прокси)
+    ollama_url: str = "http://127.0.0.1:11434"  # локальная Ollama для ИИ-анализа продаж
+    qwen_model: str = "qwen3-vl:8b-instruct"
+    local_networks: tuple[str, ...] = ()  # сети, которые считаются «этим компьютером» (шлюз Docker)
 
     def is_manager(self, user_id: int) -> bool:
         return not self.manager_ids or user_id in self.manager_ids
@@ -60,7 +68,15 @@ def load_config() -> Config:
         shop_chat_id=int(os.getenv("SHOP_CHAT_ID")) if os.getenv("SHOP_CHAT_ID") else None,
         web_host=os.getenv("WEB_HOST", "127.0.0.1"),
         web_port=int(os.getenv("WEB_PORT", "8080")),
-        web_password=os.getenv("WEB_PASSWORD") or None,
+        database_url=os.getenv("DATABASE_URL") or None,
+        users_db=Path(os.getenv("USERS_DB", ROOT / "data" / "users.db")),
+        jwt_secret=os.getenv("JWT_SECRET") or None,
+        jwt_access_minutes=int(os.getenv("JWT_ACCESS_MINUTES", "15")),
+        jwt_refresh_days=int(os.getenv("JWT_REFRESH_DAYS", "7")),
+        cookie_secure=os.getenv("COOKIE_SECURE", "auto").lower(),
+        ollama_url=os.getenv("OLLAMA_URL", "http://127.0.0.1:11434"),
+        qwen_model=os.getenv("QWEN_MODEL", "qwen3-vl:8b-instruct"),
+        local_networks=tuple(n.strip() for n in os.getenv("LOCAL_NETWORKS", "").split(",") if n.strip()),
     )
 
 

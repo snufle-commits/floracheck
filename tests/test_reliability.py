@@ -40,8 +40,8 @@ def parser(catalog):
 
 # --- ошибка: «SQLite objects created in a thread can only be used in that same thread» ---
 
-def test_store_works_from_worker_threads(parser, catalog, tmp_path):
-    store = OrderStore(tmp_path / "orders.db")  # создаём в главном потоке, как бот
+def test_store_works_from_worker_threads(parser, catalog, db_target):
+    store = OrderStore(db_target("orders"))  # создаём в главном потоке, как бот
     invoice = build_invoice(parser.parse("пятнадцать красных роз", TODAY), catalog)
     with ThreadPoolExecutor(max_workers=8) as pool:
         numbers = list(pool.map(lambda _: store.save(invoice, chat_id=1), range(20)))

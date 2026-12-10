@@ -28,7 +28,7 @@ from aiogram.types import (CallbackQuery, FSInputFile, InlineKeyboardButton, Inl
 from .invoice_pdf import rub
 from .models import Invoice
 from .service import FlowerCheck
-from .storage import ACTIVE, STATUSES, next_status, prev_status
+from .storage import ACTIVE, STATUSES, StatusConflict, next_status, prev_status
 from .stt import SpeechUnavailable
 from .web import start_dashboard
 from .whatsapp import fits, normalize_phone, wa_link
@@ -271,7 +271,13 @@ async def on_status(callback: CallbackQuery, bot: Bot):
         await refresh_card(callback, order)
         await callback.answer("Статус уже изменили — карточка обновлена", show_alert=True)
         return
-    order = await asyncio.to_thread(app.store.set_status, order["id"], status, who(callback.from_user))
+    try:  # статус проверяется и меняется атомарно: заказ могли передвинуть на сайте секунду назад
+        order = await asyncio.to_thread(app.store.set_status, order["id"], status, who(callback.from_user),
+                                        expected=order["status"])
+    except StatusConflict as e:
+        await refresh_card(callback, e.order)
+        await callback.answer("Статус уже изменили — карточка обновлена", show_alert=True)
+        return
     await refresh_card(callback, order)
     await callback.answer(STATUSES[status])
     await notify(bot, order, f"№{order['id']} · {escape(order['customer'] or '—')} → <b>{STATUSES[status]}</b>"

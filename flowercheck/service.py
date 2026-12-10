@@ -46,7 +46,7 @@ class FlowerCheck:
         self.catalog = Catalog.load(self.config.price_list)
         self.shop = load_shop(self.config.shop_file)
         self.parser = make_parser(self.config, self.catalog, parser_kind)
-        self.store = OrderStore(self.config.db_path)
+        self.store = OrderStore(self.config.database_url or self.config.db_path)
 
     def speech_to_text(self, audio_path: Path) -> str:
         with timed("распознавание речи"):

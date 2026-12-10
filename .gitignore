@@ -10,6 +10,10 @@ evaluation/results/_*.log
 data/demo_orders.db
 data/orders_export.csv
 data/test.db
+# сотрудники панели и ключ подписи JWT — только локально
+data/users.db
+data/demo_users.db
+data/.jwt_secret
 out/
 
 .claude/
