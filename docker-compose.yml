@@ -50,6 +50,10 @@ services:
       # запросы с этого компьютера приходят в контейнер со шлюза сети shop:
       # так первый администратор регистрируется прямо в браузере
       LOCAL_NETWORKS: 172.28.0.1/32
+      # ИИ-анализ: Ollama на этом компьютере (в Ollama задайте OLLAMA_HOST=0.0.0.0)
+      OLLAMA_URL: ${OLLAMA_URL_DOCKER:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"
     networks: [shop]
