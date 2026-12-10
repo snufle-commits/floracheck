@@ -15,11 +15,57 @@ Set-Location $PSScriptRoot
 function Say($text, $color = "Gray") { Write-Host $text -ForegroundColor $color }
 function Fail($text) { Say "`n✖ $text" Red; exit 1 }
 
-# --- 1. Docker установлен? -----------------------------------------------------------
+# --- 1. Зависимости: Docker Desktop, WSL 2, Ollama с моделью Qwen ------------------------
+# Чего нет — ставится через winget (Windows спросит права администратора и согласие с лицензией).
+function Install-Package($id, $name, [switch]$Optional) {
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        if ($Optional) { Say "⚠ Нет winget — $name пропущен." Yellow; return }
+        Fail "Нет winget, чтобы установить $name. Обновите «Установщик приложений» в Microsoft Store или поставьте $name вручную."
+    }
+    Say "Устанавливаю $name…" Cyan
+    winget install -e --id $id --source winget
+    if ($LASTEXITCODE -ne 0) {
+        if ($Optional) { Say "⚠ $name не установился — эта часть будет недоступна." Yellow; return }
+        Fail "$name не установился (код $LASTEXITCODE). Повторите запуск или поставьте вручную."
+    }
+}
+
 $dockerBin = "C:\Program Files\Docker\Docker\resources\bin"
-if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-    if (Test-Path "$dockerBin\docker.exe") { $env:PATH = "$dockerBin;$env:PATH" }
-    else { Fail "Docker Desktop не установлен. Установите: winget install -e --id Docker.DockerDesktop" }
+if (-not (Get-Command docker -ErrorAction SilentlyContinue) -and -not (Test-Path "$dockerBin\docker.exe")) {
+    Install-Package "Docker.DockerDesktop" "Docker Desktop"
+}
+if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { $env:PATH = "$dockerBin;$env:PATH" }
+
+if (-not $Stop -and -not $Logs) {
+    # Docker Desktop работает поверх WSL 2
+    wsl.exe --status *> $null
+    if ($LASTEXITCODE -ne 0) {
+        Say "Устанавливаю WSL 2 (нужен Docker)…" Cyan
+        wsl.exe --install --no-distribution
+        Fail "WSL установлен. Перезагрузите компьютер и запустите start.cmd ещё раз."
+    }
+
+    # Ollama и Qwen — для ИИ-анализа продаж (без них проект работает, но анализа не будет)
+    $ollamaExe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+    if (-not (Get-Command ollama -ErrorAction SilentlyContinue) -and -not (Test-Path $ollamaExe)) {
+        Install-Package "Ollama.Ollama" "Ollama (для ИИ-анализа)" -Optional
+    }
+    if (Test-Path $ollamaExe) { $env:PATH = "$(Split-Path $ollamaExe);$env:PATH" }
+    if (Get-Command ollama -ErrorAction SilentlyContinue) {
+        $model = if ((Get-Content .env -Raw -ErrorAction SilentlyContinue) -match '(?m)^QWEN_MODEL=(\S+)') { $Matches[1] } else { "qwen3-vl:8b-instruct" }
+        ollama list *> $null
+        if ($LASTEXITCODE -ne 0) { Start-Process ollama -ArgumentList "serve" -WindowStyle Hidden; Start-Sleep 3 }
+        if (-not ((ollama list 2>$null) -match [regex]::Escape($model))) {
+            Say "Скачиваю модель $model (около 6 ГБ, один раз)…" Cyan
+            ollama pull $model
+        }
+        # чтобы сайт в контейнере видел Ollama на этом компьютере
+        if ([Environment]::GetEnvironmentVariable("OLLAMA_HOST", "User") -ne "0.0.0.0") {
+            [Environment]::SetEnvironmentVariable("OLLAMA_HOST", "0.0.0.0", "User")
+            Say "⚠ Задал OLLAMA_HOST=0.0.0.0 — перезапустите Ollama (значок в трее → Quit, затем откройте снова)." Yellow
+        }
+        Say "✔ Ollama и модель $model готовы" Green
+    }
 }
 
 if ($Stop) { docker compose down; Say "Остановлено. Данные базы сохранены в томе pgdata." Green; exit 0 }
@@ -60,7 +106,14 @@ if ($envText -notmatch '(?m)^POSTGRES_PASSWORD=\S+') {
     Say "✔ Пароль базы сгенерирован и записан в .env" Green
 }
 if ($envText -notmatch '(?m)^TELEGRAM_BOT_TOKEN=\S+') {
-    Say "⚠ TELEGRAM_BOT_TOKEN в .env пуст — панель запустится, а бот нет." Yellow
+    $token = Read-Host "Токен Telegram-бота от @BotFather (Enter — пропустить, бот не запустится)"
+    if ($token.Trim()) {
+        $envText = $envText -replace '(?m)^TELEGRAM_BOT_TOKEN=.*$', "TELEGRAM_BOT_TOKEN=$($token.Trim())"
+        [IO.File]::WriteAllText((Join-Path $PSScriptRoot ".env"), $envText, (New-Object Text.UTF8Encoding $false))
+        Say "✔ Токен записан в .env" Green
+    } else {
+        Say "⚠ TELEGRAM_BOT_TOKEN пуст — сайт запустится, а бот нет." Yellow
+    }
 }
 
 # --- 4. Порт панели свободен? ---------------------------------------------------------
