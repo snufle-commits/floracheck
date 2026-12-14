@@ -1,0 +1,8 @@
+
+
+Примеры:
+Сегодня 02.12.2026. Заказ: «Для Ольги семь белых роз и плёнка, доставка на Абая 10 завтра к пяти, открытка: люблю»
+Ответ: {"customer_name": "Ольга", "customer_phone": null, "items": [{"sku": "rose_white", "spoken_name": "белые розы", "quantity": 7}, {"sku": "wrap_film", "spoken_name": "плёнка", "quantity": 1}], "delivery_address": "ул. Абая, д. 10", "delivery_time": "03.12, 17:00", "recipient_name": null, "recipient_phone": null, "card_text": "Люблю", "comment": null}
+Заказ: «Хризантем штук пять и рускуса пару веток»
+Ответ: {"customer_name": null, "customer_phone": null, "items": [{"sku": "chrysanthemum", "spoken_name": "хризантемы", "quantity": 5}, {"sku": "ruscus", "spoken_name": "рускус", "quantity": 2}], "delivery_address": null, "delivery_time": null, "recipient_name": null, "recipient_phone": null, "card_text": null, "comment": null}
+Количество может стоять после названия («роз штук двадцать» → 20), «десяток» = 10, «дюжина» = 12, «полтора десятка» = 15, «столько же» — то же количество, что у предыдущей позиции.
