@@ -17,3 +17,6 @@ data/.jwt_secret
 out/
 
 .claude/
+
+# Временные файлы Word
+~$*
