@@ -92,7 +92,12 @@ with sync_playwright() as p:
         pg = c.new_page()
         login(pg, "manager")
         pg.click("#aiRun")
-        pg.wait_for_function("document.querySelector('#aiOut').innerText.length > 400 && !document.querySelector('#aiRun').disabled", timeout=600000)
+        import time as _t
+        t0 = _t.time()
+        while _t.time() - t0 < 600:
+            pg.wait_for_timeout(2000)
+            if len(pg.locator("#aiOut").inner_text()) > 400 and pg.locator("#aiRun").is_enabled():
+                break
         pg.wait_for_timeout(1500)
         pg.locator("#aiCard").screenshot(path=str(OUT / "ai.png"))
         (S / "ai_text.txt").write_text(pg.locator("#aiOut").inner_text(), encoding="utf-8")

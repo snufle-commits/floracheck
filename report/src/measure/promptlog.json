@@ -1,0 +1,1710 @@
+{
+ "P1": {
+  "desc": "Простая просьба без контекста",
+  "summary": {
+   "cases": 12,
+   "items_precision": 0.5476190476190477,
+   "items_recall": 0.7419354838709677,
+   "items_f1": 0.6301369863013699,
+   "items_exact": 0.0,
+   "total_exact": 0.0,
+   "orders_fully_correct": 0.0,
+   "fields": {
+    "customer_name": 0.3333333333333333,
+    "customer_phone": 0.25,
+    "delivery_address": 0.16666666666666666,
+    "delivery_time": 0.0,
+    "card_text": 0.08333333333333333
+   },
+   "parse_sec_median": 5.349226850001287,
+   "parse_sec_max": 14.47529299999951,
+   "by_level": {
+    "простой": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.0
+    },
+    "средний": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.0
+    },
+    "правки": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.0
+    },
+    "сложный": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.0
+    }
+   }
+  },
+  "errors": [
+   {
+    "id": 1,
+    "level": "простой",
+    "text": "Пятнадцать красных роз и крафт.",
+    "pred": {
+     "rose_red": 15,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 2,
+    "level": "простой",
+    "text": "Семь пионов, лента.",
+    "pred": {
+     "peony": 7,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 3,
+    "level": "простой",
+    "text": "Двадцать пять тюльпанов.",
+    "pred": {
+     "tulip": 25,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "tulip": 25
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 7,
+    "level": "средний",
+    "text": "Счёт для Анны: пятнадцать красных роз, три эвкалипта, крафт, лента. Доставка на Ленина 5, квартира 12, завтра к шести вечера. Открытка: «С днём рождения, мама».",
+    "pred": {
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": null,
+     "delivery_address": "Ленина 5, квартира 12",
+     "delivery_time": "завтра к шести вечера",
+     "card_text": "С днём рождения, мама"
+    },
+    "error": null
+   },
+   {
+    "id": 8,
+    "level": "средний",
+    "text": "Для Ивана двадцать пять тюльпанов и пять веток гипсофилы в коробку, телефон 8 912 345 67 89.",
+    "pred": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "fields": {
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Иван",
+     "customer_phone": "8 912 345 67 89",
+     "delivery_address": "не указан",
+     "delivery_time": "не указан",
+     "card_text": "Для Ивана двадцать пять тюльпанов и пять веток гипсофилы в коробку"
+    },
+    "error": null
+   },
+   {
+    "id": 9,
+    "level": "средний",
+    "text": "Счёт для Марии: семь пионов, три фисташки, лента. Доставка на Пушкина 10 сегодня к 19:30.",
+    "pred": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "customer_phone": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Мария",
+     "customer_phone": "не указан",
+     "delivery_address": "Пушкина 10",
+     "delivery_time": "19:30",
+     "card_text": "Счёт для Марии: семь пионов, три фисташки, лента. Доставка на Пушкина 10 сегодня к 19:30."
+    },
+    "error": null
+   },
+   {
+    "id": 17,
+    "level": "правки",
+    "text": "Пятнадцать красных роз, крафт, лента.",
+    "pred": {
+     "rose_red": 17,
+     "gypsophila": 2,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 18,
+    "level": "правки",
+    "text": "Семь пионов и лента.",
+    "pred": {
+     "peony": 7,
+     "eucalyptus": 3,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 19,
+    "level": "правки",
+    "text": "Двадцать пять тюльпанов, плёнка.",
+    "pred": {
+     "tulip": 25,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 21,
+    "level": "сложный",
+    "text": "Так, значит, Анне нужно пятнадцать роз, красных, и эвкалипта штуки три, всё в крафт.",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 22,
+    "level": "сложный",
+    "text": "Сделай букет из полутора десятков красных роз.",
+    "pred": {
+     "rose_red": 15,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 23,
+    "level": "сложный",
+    "text": "Две дюжины тюльпанов.",
+    "pred": {
+     "tulip": 24,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "tulip": 24
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   }
+  ],
+  "sec_median": 3.600843000000168,
+  "ids": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ]
+ },
+ "P2": {
+  "desc": "+ прайс магазина",
+  "summary": {
+   "cases": 12,
+   "items_precision": 0.6744186046511628,
+   "items_recall": 0.9354838709677419,
+   "items_f1": 0.7837837837837838,
+   "items_exact": 0.3333333333333333,
+   "total_exact": 0.3333333333333333,
+   "orders_fully_correct": 0.0,
+   "fields": {
+    "customer_name": 0.3333333333333333,
+    "customer_phone": 0.5,
+    "delivery_address": 0.16666666666666666,
+    "delivery_time": 0.0,
+    "card_text": 0.16666666666666666
+   },
+   "parse_sec_median": 5.736583550000432,
+   "parse_sec_max": 54.83397509999941,
+   "by_level": {
+    "простой": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.3333333333333333
+    },
+    "средний": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.6666666666666666
+    },
+    "правки": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.0
+    },
+    "сложный": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.3333333333333333
+    }
+   }
+  },
+  "errors": [
+   {
+    "id": 1,
+    "level": "простой",
+    "text": "Пятнадцать красных роз и крафт.",
+    "pred": {
+     "rose_red": 15,
+     "wrap_kraft": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 2,
+    "level": "простой",
+    "text": "Семь пионов, лента.",
+    "pred": {
+     "peony": 7,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 3,
+    "level": "простой",
+    "text": "Двадцать пять тюльпанов.",
+    "pred": {
+     "tulip": 25
+    },
+    "gold": {
+     "tulip": 25
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 7,
+    "level": "средний",
+    "text": "Счёт для Анны: пятнадцать красных роз, три эвкалипта, крафт, лента. Доставка на Ленина 5, квартира 12, завтра к шести вечера. Открытка: «С днём рождения, мама».",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": "",
+     "delivery_address": "Ленина 5, квартира 12",
+     "delivery_time": "завтра к шести вечера",
+     "card_text": "С днём рождения, мама"
+    },
+    "error": null
+   },
+   {
+    "id": 8,
+    "level": "средний",
+    "text": "Для Ивана двадцать пять тюльпанов и пять веток гипсофилы в коробку, телефон 8 912 345 67 89.",
+    "pred": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "fields": {
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Иван",
+     "customer_phone": "89123456789",
+     "delivery_address": "не указан",
+     "delivery_time": "не указан",
+     "card_text": "не указан"
+    },
+    "error": null
+   },
+   {
+    "id": 9,
+    "level": "средний",
+    "text": "Счёт для Марии: семь пионов, три фисташки, лента. Доставка на Пушкина 10 сегодня к 19:30.",
+    "pred": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Мария",
+     "customer_phone": null,
+     "delivery_address": "Пушкина 10",
+     "delivery_time": "19:30",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 17,
+    "level": "правки",
+    "text": "Пятнадцать красных роз, крафт, лента.",
+    "pred": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 18,
+    "level": "правки",
+    "text": "Семь пионов и лента.",
+    "pred": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 19,
+    "level": "правки",
+    "text": "Двадцать пять тюльпанов, плёнка.",
+    "pred": {
+     "tulip": 25,
+     "wrap_kraft": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 21,
+    "level": "сложный",
+    "text": "Так, значит, Анне нужно пятнадцать роз, красных, и эвкалипта штуки три, всё в крафт.",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 22,
+    "level": "сложный",
+    "text": "Сделай букет из полутора десятков красных роз.",
+    "pred": {
+     "rose_red": 15,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15
+    },
+    "fields": {
+     "customer_name": false,
+     "customer_phone": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "Не указано",
+     "customer_phone": "Не указано",
+     "delivery_address": "Не указано",
+     "delivery_time": "Не указано",
+     "card_text": "Не указано"
+    },
+    "error": null
+   },
+   {
+    "id": 23,
+    "level": "сложный",
+    "text": "Две дюжины тюльпанов.",
+    "pred": {
+     "tulip": 24
+    },
+    "gold": {
+     "tulip": 24
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   }
+  ],
+  "sec_median": 4.3403917000005094,
+  "ids": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ]
+ },
+ "P3": {
+  "desc": "+ роль и правила для позиций и количеств",
+  "summary": {
+   "cases": 12,
+   "items_precision": 1.0,
+   "items_recall": 0.9354838709677419,
+   "items_f1": 0.9666666666666666,
+   "items_exact": 0.8333333333333334,
+   "total_exact": 0.8333333333333334,
+   "orders_fully_correct": 0.0,
+   "fields": {
+    "customer_name": 0.3333333333333333,
+    "customer_phone": 1.0,
+    "delivery_address": 0.3333333333333333,
+    "delivery_time": 0.16666666666666666,
+    "card_text": 0.3333333333333333
+   },
+   "parse_sec_median": 3.3694126999998844,
+   "parse_sec_max": 9.814178700000411,
+   "by_level": {
+    "простой": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 1.0
+    },
+    "средний": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.6666666666666666
+    },
+    "правки": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 1.0
+    },
+    "сложный": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 0.6666666666666666
+    }
+   }
+  },
+  "errors": [
+   {
+    "id": 1,
+    "level": "простой",
+    "text": "Пятнадцать красных роз и крафт.",
+    "pred": {
+     "rose_red": 15,
+     "wrap_kraft": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 2,
+    "level": "простой",
+    "text": "Семь пионов, лента.",
+    "pred": {
+     "peony": 7,
+     "ribbon": 1
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 3,
+    "level": "простой",
+    "text": "Двадцать пять тюльпанов.",
+    "pred": {
+     "tulip": 25
+    },
+    "gold": {
+     "tulip": 25
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 7,
+    "level": "средний",
+    "text": "Счёт для Анны: пятнадцать красных роз, три эвкалипта, крафт, лента. Доставка на Ленина 5, квартира 12, завтра к шести вечера. Открытка: «С днём рождения, мама».",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": null,
+     "delivery_address": "Ленина 5, квартира 12",
+     "delivery_time": "завтра к шести вечера",
+     "card_text": "С днём рождения, мама"
+    },
+    "error": null
+   },
+   {
+    "id": 8,
+    "level": "средний",
+    "text": "Для Ивана двадцать пять тюльпанов и пять веток гипсофилы в коробку, телефон 8 912 345 67 89.",
+    "pred": {
+     "tulip": 25,
+     "gypsophila": 5
+    },
+    "gold": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "fields": {},
+    "pred_fields": {
+     "customer_name": "Иван",
+     "customer_phone": "89123456789",
+     "delivery_address": null,
+     "delivery_time": null,
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 9,
+    "level": "средний",
+    "text": "Счёт для Марии: семь пионов, три фисташки, лента. Доставка на Пушкина 10 сегодня к 19:30.",
+    "pred": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Мария",
+     "customer_phone": null,
+     "delivery_address": "Пушкина 10",
+     "delivery_time": "19:30",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 17,
+    "level": "правки",
+    "text": "Пятнадцать красных роз, крафт, лента.",
+    "pred": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2
+    },
+    "gold": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 18,
+    "level": "правки",
+    "text": "Семь пионов и лента.",
+    "pred": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 19,
+    "level": "правки",
+    "text": "Двадцать пять тюльпанов, плёнка.",
+    "pred": {
+     "tulip": 25,
+     "wrap_kraft": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 21,
+    "level": "сложный",
+    "text": "Так, значит, Анне нужно пятнадцать роз, красных, и эвкалипта штуки три, всё в крафт.",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1
+    },
+    "fields": {},
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": null,
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 22,
+    "level": "сложный",
+    "text": "Сделай букет из полутора десятков красных роз.",
+    "pred": {
+     "rose_red": 15
+    },
+    "gold": {
+     "rose_red": 15
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   },
+   {
+    "id": 23,
+    "level": "сложный",
+    "text": "Две дюжины тюльпанов.",
+    "pred": {
+     "tulip": 24
+    },
+    "gold": {
+     "tulip": 24
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_address": false,
+     "delivery_time": false,
+     "card_text": false
+    },
+    "pred_fields": {
+     "customer_name": "",
+     "customer_phone": "",
+     "delivery_address": "",
+     "delivery_time": "",
+     "card_text": ""
+    },
+    "error": null
+   }
+  ],
+  "sec_median": 3.118819500000427,
+  "ids": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ]
+ },
+ "P4": {
+  "desc": "+ правила для времени, имён, адреса, открытки (промпт продукта)",
+  "summary": {
+   "cases": 12,
+   "items_precision": 1.0,
+   "items_recall": 1.0,
+   "items_f1": 1.0,
+   "items_exact": 1.0,
+   "total_exact": 1.0,
+   "orders_fully_correct": 0.0,
+   "fields": {
+    "customer_name": 0.8333333333333334,
+    "customer_phone": 1.0,
+    "delivery_address": 1.0,
+    "delivery_time": 0.0,
+    "card_text": 1.0
+   },
+   "parse_sec_median": 3.8152855499997713,
+   "parse_sec_max": 10.925793299999896,
+   "by_level": {
+    "простой": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 1.0
+    },
+    "средний": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 1.0
+    },
+    "правки": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 1.0
+    },
+    "сложный": {
+     "cases": 3,
+     "orders_fully_correct": 0.0,
+     "items_exact": 1.0
+    }
+   }
+  },
+  "errors": [
+   {
+    "id": 1,
+    "level": "простой",
+    "text": "Пятнадцать красных роз и крафт.",
+    "pred": {
+     "rose_red": 15,
+     "wrap_kraft": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 2,
+    "level": "простой",
+    "text": "Семь пионов, лента.",
+    "pred": {
+     "peony": 7,
+     "ribbon": 1
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 3,
+    "level": "простой",
+    "text": "Двадцать пять тюльпанов.",
+    "pred": {
+     "tulip": 25
+    },
+    "gold": {
+     "tulip": 25
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 7,
+    "level": "средний",
+    "text": "Счёт для Анны: пятнадцать красных роз, три эвкалипта, крафт, лента. Доставка на Ленина 5, квартира 12, завтра к шести вечера. Открытка: «С днём рождения, мама».",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1,
+     "ribbon": 1,
+     "card": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Анна",
+     "customer_phone": null,
+     "delivery_address": "ул. Ленина, д. 5, кв. 12",
+     "delivery_time": "03.12.2026, 18:00",
+     "card_text": "С днём рождения, мама"
+    },
+    "error": null
+   },
+   {
+    "id": 8,
+    "level": "средний",
+    "text": "Для Ивана двадцать пять тюльпанов и пять веток гипсофилы в коробку, телефон 8 912 345 67 89.",
+    "pred": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "null",
+     "customer_phone": "89123456789",
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 9,
+    "level": "средний",
+    "text": "Счёт для Марии: семь пионов, три фисташки, лента. Доставка на Пушкина 10 сегодня к 19:30.",
+    "pred": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "gold": {
+     "peony": 7,
+     "pistachio": 3,
+     "ribbon": 1,
+     "delivery": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": "Мария",
+     "customer_phone": null,
+     "delivery_address": "Пушкина 10",
+     "delivery_time": "02.12.2026, 19:30",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 17,
+    "level": "правки",
+    "text": "Пятнадцать красных роз, крафт, лента.",
+    "pred": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2
+    },
+    "gold": {
+     "rose_red": 17,
+     "wrap_kraft": 1,
+     "gypsophila": 2
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 18,
+    "level": "правки",
+    "text": "Семь пионов и лента.",
+    "pred": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3
+    },
+    "gold": {
+     "peony": 7,
+     "ribbon": 1,
+     "eucalyptus": 3
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 19,
+    "level": "правки",
+    "text": "Двадцать пять тюльпанов, плёнка.",
+    "pred": {
+     "tulip": 25,
+     "wrap_kraft": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 21,
+    "level": "сложный",
+    "text": "Так, значит, Анне нужно пятнадцать роз, красных, и эвкалипта штуки три, всё в крафт.",
+    "pred": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1
+    },
+    "gold": {
+     "rose_red": 15,
+     "eucalyptus": 3,
+     "wrap_kraft": 1
+    },
+    "fields": {
+     "customer_name": false,
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 22,
+    "level": "сложный",
+    "text": "Сделай букет из полутора десятков красных роз.",
+    "pred": {
+     "rose_red": 15
+    },
+    "gold": {
+     "rose_red": 15
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   },
+   {
+    "id": 23,
+    "level": "сложный",
+    "text": "Две дюжины тюльпанов.",
+    "pred": {
+     "tulip": 24
+    },
+    "gold": {
+     "tulip": 24
+    },
+    "fields": {
+     "delivery_time": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": null,
+     "delivery_address": null,
+     "delivery_time": "02.12, 18:00",
+     "card_text": null
+    },
+    "error": null
+   }
+  ],
+  "sec_median": 3.5686236000001372,
+  "ids": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ]
+ },
+ "P5": {
+  "desc": "+ примеры (few-shot) и правила составных количеств",
+  "summary": {
+   "cases": 12,
+   "items_precision": 1.0,
+   "items_recall": 1.0,
+   "items_f1": 1.0,
+   "items_exact": 1.0,
+   "total_exact": 1.0,
+   "orders_fully_correct": 1.0,
+   "fields": {
+    "customer_name": 1.0,
+    "customer_phone": 1.0,
+    "delivery_address": 1.0,
+    "delivery_time": 1.0,
+    "card_text": 1.0
+   },
+   "parse_sec_median": 3.6784193499997855,
+   "parse_sec_max": 10.422687000000224,
+   "by_level": {
+    "простой": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    },
+    "средний": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    },
+    "правки": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    },
+    "сложный": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    }
+   }
+  },
+  "errors": [],
+  "sec_median": 3.406771099999787,
+  "ids": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ]
+ },
+ "P6": {
+  "desc": "P5 без JSON-схемы (только «ответь JSON»)",
+  "summary": {
+   "cases": 12,
+   "items_precision": 1.0,
+   "items_recall": 1.0,
+   "items_f1": 1.0,
+   "items_exact": 1.0,
+   "total_exact": 1.0,
+   "orders_fully_correct": 0.9166666666666666,
+   "fields": {
+    "customer_name": 0.9166666666666666,
+    "customer_phone": 1.0,
+    "delivery_address": 1.0,
+    "delivery_time": 1.0,
+    "card_text": 1.0
+   },
+   "parse_sec_median": 3.666542350000327,
+   "parse_sec_max": 10.248377800000526,
+   "by_level": {
+    "простой": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    },
+    "средний": {
+     "cases": 3,
+     "orders_fully_correct": 0.6666666666666666,
+     "items_exact": 1.0
+    },
+    "правки": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    },
+    "сложный": {
+     "cases": 3,
+     "orders_fully_correct": 1.0,
+     "items_exact": 1.0
+    }
+   }
+  },
+  "errors": [
+   {
+    "id": 8,
+    "level": "средний",
+    "text": "Для Ивана двадцать пять тюльпанов и пять веток гипсофилы в коробку, телефон 8 912 345 67 89.",
+    "pred": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "gold": {
+     "tulip": 25,
+     "gypsophila": 5,
+     "hatbox": 1
+    },
+    "fields": {
+     "customer_name": false
+    },
+    "pred_fields": {
+     "customer_name": null,
+     "customer_phone": "89123456789",
+     "delivery_address": null,
+     "delivery_time": null,
+     "card_text": null
+    },
+    "error": null
+   }
+  ],
+  "sec_median": 3.3353553000006286,
+  "ids": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ]
+ }
+}
