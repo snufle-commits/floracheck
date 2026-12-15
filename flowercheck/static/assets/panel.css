@@ -204,7 +204,7 @@ td.items { min-width: 180px; max-width: 320px; color: var(--muted); }
 .people-table td { vertical-align: middle; }
 .people-table select:disabled { opacity: .6; }
 .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.st-pending { color: var(--st-courier); }
+.st-pending { color: var(--accent); }
 .st-active { color: var(--green); }
 .st-blocked { color: var(--muted); }
 .actions { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
