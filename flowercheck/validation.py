@@ -161,6 +161,7 @@ class PaidChange(Form):
 
 class AnalyzeIn(Form):
     period: Literal["today", "7", "30", "90", "all"] = "30"
+    lang: Literal["ru", "kk", "en"] = "ru"  # язык ответа модели
 
 
 class UserPatch(Form):

@@ -3,116 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Флорачек · Аналитика</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<title>Флорачек</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e0527a'/><circle cx='16' cy='16' r='6' fill='%23fff'/></svg>">
 <link rel="stylesheet" href="/static/panel.css">
+<script src="/static/theme.js"></script>
 </head>
 <body class="booting">
-<header>
-  <div class="bar">
-    <div class="brand"><span class="logo">🌷</span><div>Флорачек<small id="subtitle">Аналитика заказов</small></div></div>
-    <div class="tools" id="user"></div>
-  </div>
-  <div class="bar sub">
-    <div class="seg" id="period" role="group" aria-label="Период">
-      <button data-p="today">Сегодня</button>
-      <button data-p="7">7 дней</button>
-      <button data-p="30" aria-pressed="true">30 дней</button>
-      <button data-p="90">90 дней</button>
-      <button data-p="all">Всё время</button>
-    </div>
+<div class="page">
+  <header class="head">
+    <h1 id="title"></h1>
     <div class="tools">
+      <div class="seg" id="period" role="group" data-i18n-aria="period">
+        <button data-p="today" data-i18n="period.today"></button>
+        <button data-p="7" data-i18n="period.7"></button>
+        <button data-p="30" data-i18n="period.30"></button>
+        <button data-p="90" data-i18n="period.90"></button>
+        <button data-p="all" data-i18n="period.all"></button>
+      </div>
       <span class="updated" id="updated"></span>
-      <button class="btn" id="refresh" title="Обновить">↻</button>
-      <a class="btn" href="/export.csv" data-perm="orders:export">⬇ Excel (CSV)</a>
+      <button class="btn" id="refresh" data-i18n="refresh"></button>
+      <a class="btn" id="export" href="/export.csv" data-perm="orders:export" data-i18n="export"></a>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-  <div class="error" id="error"></div>
+  <main>
+    <div class="error" id="error" role="alert"></div>
 
-  <div class="grid g-kpi" id="kpis" data-perm="analytics:read"></div>
-
-  <div class="card" data-perm="ai:analyze" id="aiCard">
-    <div class="card-head">
-      <div class="ai-head"><h2>🤖 ИИ-анализ продаж</h2><span class="hint" id="aiStatus">Qwen на этом компьютере · данные не уходят в интернет</span></div>
-      <button class="btn primary" id="aiRun" type="button">Проанализировать период</button>
-    </div>
-    <div class="ai-out" id="aiOut" aria-live="polite"><p class="hint">Модель прочитает показатели за выбранный период и предложит, что сделать. Цифры считает программа, модель только делает выводы.</p></div>
-  </div>
-
-  <div class="grid g-2-1" data-perm="analytics:read">
-    <div class="card">
-      <div class="card-head">
-        <h2>Выручка по дням</h2>
-        <div class="mini-seg" id="dayMetric">
-          <button data-m="revenue" aria-pressed="true">Выручка</button>
-          <button data-m="orders">Заказы</button>
+    <section class="view" data-view="overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g-2-1">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="days.title"></h2>
+            <div class="mini-seg" id="dayMetric">
+              <button data-m="revenue" aria-pressed="true" data-i18n="days.revenue"></button>
+              <button data-m="orders" data-i18n="days.orders"></button>
+            </div>
+          </div>
+          <div class="chart" id="daysChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="statuses.title"></h2><span class="hint" data-i18n="statuses.hint"></span></div>
+          <div class="donut-wrap" id="statusChart"></div>
         </div>
       </div>
-      <div class="chart" id="daysChart"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h2>Статусы заказов</h2><span class="hint">за период</span></div>
-      <div class="donut-wrap" id="statusChart"></div>
-    </div>
-  </div>
+    </section>
 
-  <div class="card">
-    <div class="card-head"><h2>Сегодня к выдаче</h2><span class="hint" id="todayHint"></span></div>
-    <div class="board" id="board"></div>
-  </div>
+    <section class="view" data-view="today">
+      <p class="hint" id="todayHint"></p>
+      <div class="board" id="board"></div>
+    </section>
 
-  <div class="grid g-3" data-perm="analytics:read">
-    <div class="card">
-      <div class="card-head">
-        <h2>Популярные позиции</h2>
-        <div class="mini-seg" id="itemMetric">
-          <button data-m="revenue" aria-pressed="true">₸</button>
-          <button data-m="quantity">шт</button>
-        </div>
-      </div>
-      <div class="hbars" id="items"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h2>Когда заказывают</h2><span class="hint">по часам оформления</span></div>
-      <div class="chart" id="hoursChart"></div>
-      <div class="card-head" style="margin:18px 0 10px"><h2>По дням недели</h2></div>
-      <div class="chart" id="weekChart"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h2>Постоянные клиенты</h2><span class="hint">по сумме заказов</span></div>
-      <div class="people" id="people"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <h2>Заказы <span class="hint" id="ordersCount"></span></h2>
+    <section class="view" data-view="orders">
       <div class="filters">
-        <input type="search" id="q" placeholder="Поиск: клиент, адрес, телефон, №" aria-label="Поиск">
-        <select id="fStatus" aria-label="Статус"><option value="">Все статусы</option></select>
-        <select id="fPaid" aria-label="Оплата">
-          <option value="">Любая оплата</option><option value="1">Оплачены</option><option value="0">Не оплачены</option>
+        <input type="search" id="q" data-i18n-ph="search" data-i18n-aria="search.label">
+        <select id="fStatus" data-i18n-aria="th.status"><option value="" data-i18n="allStatuses"></option></select>
+        <select id="fPaid" data-i18n-aria="pay.label">
+          <option value="" data-i18n="pay.any"></option><option value="1" data-i18n="pay.yes"></option><option value="0" data-i18n="pay.no"></option>
         </select>
+        <span class="hint" id="ordersCount"></span>
       </div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Оформлен</th><th>Клиент</th><th>Состав</th><th>Доставка</th><th>Статус</th><th>Оплата</th><th>Сумма</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-    <div class="more" id="more"></div>
-  </div>
-</main>
+      <div class="card flush">
+        <table class="stack">
+          <thead><tr><th data-i18n="th.num"></th><th data-i18n="th.created"></th><th data-i18n="th.customer"></th><th data-i18n="th.items"></th><th data-i18n="th.delivery"></th><th data-i18n="th.status"></th><th data-i18n="pay.label"></th><th data-i18n="th.total"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="more" id="more"></div>
+    </section>
+
+    <section class="view" data-view="analytics">
+      <div class="grid g-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="items.title"></h2>
+            <div class="mini-seg" id="itemMetric">
+              <button data-m="revenue" aria-pressed="true">₸</button>
+              <button data-m="quantity" data-i18n="items.pcs"></button>
+            </div>
+          </div>
+          <div class="hbars" id="items"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="people.title"></h2><span class="hint" data-i18n="people.hint"></span></div>
+          <div class="people" id="people"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="hours.title"></h2><span class="hint" data-i18n="hours.hint"></span></div>
+          <div class="chart" id="hoursChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="week.title"></h2></div>
+          <div class="chart" id="weekChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="ai">
+      <div class="card">
+        <div class="card-head">
+          <span class="hint" id="aiStatus" data-i18n="ai.local"></span>
+          <button class="btn primary" id="aiRun" type="button" data-i18n="ai.run"></button>
+        </div>
+        <div class="ai-out" id="aiOut" aria-live="polite"><p class="hint" data-i18n="ai.intro"></p></div>
+      </div>
+    </section>
+  </main>
+</div>
 
 <div id="drawerRoot">
   <div class="drawer-bg" id="drawerBg"></div>
-  <aside class="drawer" id="drawer" aria-label="Карточка заказа"></aside>
+  <aside class="drawer" id="drawer" data-i18n-aria="order.label"></aside>
 </div>
 
+<script src="/static/i18n.js" defer></script>
 <script src="/static/session.js" defer></script>
 <script src="/static/dashboard.js" defer></script>
 </body>

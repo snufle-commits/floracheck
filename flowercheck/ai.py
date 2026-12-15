@@ -34,6 +34,13 @@ SYSTEM = """Ты — аналитик продаж небольшого цвет
 Выделяй важное **жирным**. Не больше 220 слов."""
 
 
+# инструкция в конце промпта перекрывает «пиши по-русски», когда сайт открыт на другом языке
+LANGUAGES = {
+    "kk": "Жауапты толығымен қазақ тілінде жаз. Тақырыптар: «## Негізгісі», «## Не байқалады», «## Не істеу керек».",
+    "en": "Write the whole answer in English. Headings: «## Summary», «## What stands out», «## What to do».",
+}
+
+
 class AIUnavailable(Exception):
     """Ollama не запущена или модели нет — понятное сообщение для пользователя."""
 
@@ -92,12 +99,14 @@ class QwenAnalyst:
             return {"ready": False, "model": self.model, "reason": f"Модель не скачана: ollama pull {self.model}"}
         return {"ready": True, "model": self.model}
 
-    async def analyze(self, text: str) -> AsyncIterator[str]:
+    async def analyze(self, text: str, lang: str = "ru") -> AsyncIterator[str]:
         """Поток кусочков ответа модели."""
+        system = f"{SYSTEM}\n\n{LANGUAGES[lang]}" if lang in LANGUAGES else SYSTEM
         body = {
             "model": self.model, "stream": True,
-            "options": {"temperature": 0.3, "num_predict": 700},
-            "messages": [{"role": "system", "content": SYSTEM},
+            # на казахском и английском модель склонна зацикливаться на одном слове — штрафуем повторы
+            "options": {"temperature": 0.3, "num_predict": 700, **({} if lang == "ru" else {"repeat_penalty": 1.2})},
+            "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": "Сводка продаж:\n" + text}],
         }
         try:

@@ -4,12 +4,10 @@
  * Всё строится через createElement/textContent — данные заказов не могут стать HTML. */
 (() => {
   const $ = id => document.getElementById(id);
-  const COLUMNS = [
-    ["new", "🆕", "Новый"], ["assembling", "🌷", "Собирается"], ["ready", "✅", "Готов"],
-    ["courier", "🚚", "У курьера"], ["done", "📦", "Выполнен"], ["cancelled", "❌", "Отменён"],
-  ];
-  const LABEL = Object.fromEntries(COLUMNS.map(([k, ic, n]) => [k, `${ic} ${n}`]));
-  const fmt = new Intl.NumberFormat("ru-RU");
+  const t = I18n.t;
+  const COLUMNS = ["new", "assembling", "ready", "courier", "done", "cancelled"];
+  const stName = s => t("status." + s);
+  const fmt = new Intl.NumberFormat(I18n.locale);
   let session = null, currency = "₸", orders = [], days = "7", dragging = null, openId = null;
   const money = v => fmt.format(Math.round(v)) + " " + currency;
   const can = p => Session.can(session, p);
@@ -48,9 +46,9 @@
       orders = await Session.api(`/api/board?days=${days}`);
       showError("");
       render();
-      $("updated").textContent = "обновлено " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      $("updated").textContent = t("updated", { time: new Date().toLocaleTimeString(I18n.locale, { hour: "2-digit", minute: "2-digit" }) });
     } catch (e) {
-      if (e.status !== 401) showError("Не удалось загрузить заказы: " + e.message);
+      if (e.status !== 401) showError(t("err.load", { msg: e.message }));
     }
   }
 
@@ -62,7 +60,7 @@
     try {
       const fresh = await Session.api(`/api/orders/${order.id}/status`, { method: "POST", body: { status: to, expected: before } });
       replace(fresh);
-      toast(`№${fresh.id} → ${LABEL[to]}`);
+      toast(`№${fresh.id} → ${stName(to)}`);
     } catch (e) {
       if (e.status === 409 && e.data?.order) replace(e.data.order);
       else order.status = before;
@@ -76,7 +74,7 @@
     try {
       const fresh = await Session.api(`/api/orders/${order.id}/paid`, { method: "POST", body: { paid: !order.paid } });
       replace(fresh);
-      toast(fresh.paid ? `№${fresh.id}: 💰 оплачен` : `№${fresh.id}: оплата снята`);
+      toast(t(fresh.paid ? "board.paidOn" : "board.paidOff", { id: fresh.id }));
       render();
       if (openId === order.id) renderDrawer(fresh);
     } catch (e) { toast(e.message); }
@@ -102,9 +100,9 @@
   /* ---------- доска ---------- */
   function ago(iso) {
     const min = Math.round((Date.now() - new Date(iso)) / 60000);
-    if (min < 60) return `${Math.max(min, 1)} мин`;
-    if (min < 1440) return `${Math.round(min / 60)} ч`;
-    return `${Math.round(min / 1440)} дн`;
+    if (min < 60) return t("age.min", { n: Math.max(min, 1) });
+    if (min < 1440) return t("age.h", { n: Math.round(min / 60) });
+    return t("age.d", { n: Math.round(min / 1440) });
   }
 
   function card(o) {
@@ -113,17 +111,17 @@
     const node = el("article", { className: "kcard", tabIndex: 0, draggable },
       el("div", { className: "krow" },
         el("span", { className: "kkey", textContent: `№${o.id}` }),
-        el("span", { className: "kage", textContent: ago(o.created_at), title: "с момента оформления" })),
-      el("div", { className: "ktitle", textContent: o.customer || "Без имени" }),
+        el("span", { className: "kage", textContent: ago(o.created_at), title: t("board.age") })),
+      el("div", { className: "ktitle", textContent: o.customer || t("board.noName") }),
       el("div", { className: "kitems", textContent: items || "—" }),
       el("div", { className: "ktags" },
-        o.slot ? el("span", { className: "ktag time", textContent: "🕒 " + o.slot }) : null,
-        el("span", { className: "ktag", textContent: o.address ? "🚚 доставка" : "🏠 самовывоз" }),
-        el("span", { className: "ktag " + (o.paid ? "ok" : "warn"), textContent: o.paid ? "оплачен" : "не оплачен" })),
+        o.slot ? el("span", { className: "ktag time", textContent: o.slot }) : null,
+        el("span", { className: "ktag", textContent: t(o.address ? "delivery" : "pickup") }),
+        el("span", { className: "ktag " + (o.paid ? "ok" : "warn"), textContent: t(o.paid ? "paid" : "unpaid") })),
       el("div", { className: "krow" }, el("b", { className: "num", textContent: money(o.total) })));
     node.dataset.id = o.id;
     node.style.setProperty("--c", `var(--st-${o.status})`);
-    node.setAttribute("aria-label", `Заказ ${o.id}, ${o.customer || "без имени"}, ${LABEL[o.status]}`);
+    node.setAttribute("aria-label", `${t("order", { id: o.id })}, ${o.customer || t("board.noName")}, ${stName(o.status)}`);
     node.addEventListener("click", () => openOrder(o.id));
     node.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openOrder(o.id); } });
     node.addEventListener("dragstart", e => {
@@ -143,15 +141,16 @@
 
   function render() {
     const list = visible();
-    $("kanban").replaceChildren(...COLUMNS.map(([status, icon, name]) => {
+    $("kanban").replaceChildren(...COLUMNS.map(status => {
+      const name = stName(status);
       const items = list.filter(o => o.status === status);
       const sum = items.reduce((s, o) => s + o.total, 0);
       const col = el("section", { className: "kcol" },
         el("header", {},
-          el("h2", {}, el("i", { className: "dot" }), `${icon} ${name}`),
+          el("h2", {}, el("i", { className: "dot" }), name),
           el("span", { className: "kcount", textContent: items.length }),
           el("span", { className: "ksum num", textContent: items.length ? money(sum) : "" })),
-        el("div", { className: "kcards" }, ...(items.length ? items.map(card) : [el("div", { className: "empty", textContent: "пусто" })])));
+        el("div", { className: "kcards" }, ...(items.length ? items.map(card) : [el("div", { className: "empty", textContent: t("empty") })])));
       col.dataset.status = status;
       col.style.setProperty("--c", `var(--st-${status})`);
       col.setAttribute("aria-label", `${name}: ${items.length}`);
@@ -175,17 +174,16 @@
   async function openOrder(id) {
     openId = id;
     document.body.classList.add("open");
-    $("drawer").replaceChildren(el("div", { className: "empty", textContent: "Загрузка…" }));
+    $("drawer").replaceChildren(el("div", { className: "empty", textContent: t("loading") }));
     try {
       renderDrawer(await Session.api(`/api/orders/${id}`));
     } catch (e) {
-      $("drawer").replaceChildren(closeButton(), el("div", { className: "empty", textContent: "Не удалось открыть заказ: " + e.message }));
+      $("drawer").replaceChildren(closeButton(), el("div", { className: "empty", textContent: t("order.fail", { msg: e.message }) }));
     }
   }
   const closeOrder = () => { document.body.classList.remove("open"); openId = null; };
   function closeButton() {
-    const b = el("button", { className: "btn close", type: "button", textContent: "✕", title: "Закрыть" });
-    b.setAttribute("aria-label", "Закрыть");
+    const b = el("button", { className: "btn sm close", type: "button", textContent: t("close") });
     b.addEventListener("click", closeOrder);
     return b;
   }
@@ -197,42 +195,43 @@
     const target = local || o;
     const next = nextStep(o);
     const transitions = el("div", { className: "transitions" },
-      ...COLUMNS.filter(([s]) => s !== o.status && allowed(target, s)).map(([s, ic, name]) => {
-        const b = el("button", { type: "button", className: "btn sm" + (s === next ? " primary" : s === "cancelled" ? " danger" : ""), textContent: `${ic} ${name}` });
+      ...COLUMNS.filter(s => s !== o.status && allowed(target, s)).map(s => {
+        const b = el("button", { type: "button", className: "btn sm" + (s === next ? " primary" : s === "cancelled" ? " danger" : ""), textContent: stName(s) });
         b.addEventListener("click", () => move(target, s));
         return b;
       }));
     const paidBtn = can("orders:update")
-      ? el("button", { type: "button", className: "btn sm", textContent: o.paid ? "Снять оплату" : "💰 Отметить оплату" }) : null;
+      ? el("button", { type: "button", className: "btn sm", textContent: t(o.paid ? "board.unmarkPaid" : "board.markPaid") }) : null;
     paidBtn?.addEventListener("click", () => togglePaid(target));
+    const pill = el("span", { className: "pill", textContent: stName(o.status) });
+    pill.style.setProperty("--c", `var(--st-${o.status})`);
 
-    $("drawer").replaceChildren(
+    $("drawer").replaceChildren(...[
       closeButton(),
-      el("h2", { textContent: `Заказ №${o.id}` }),
-      el("div", {},
-        el("span", { className: "pill", textContent: o.status_label }),
-        el("span", { className: o.paid ? "paid" : "unpaid", textContent: o.paid ? "  💰 оплачен" : "  ❗ не оплачен" })),
-      can("orders:update") ? el("section", {}, el("h3", { textContent: "Перевести в статус" }), transitions, paidBtn) : null,
+      el("h2", { textContent: t("order", { id: o.id }) }),
+      el("div", {}, pill,
+        el("span", { className: o.paid ? "paid" : "unpaid", textContent: t(o.paid ? "paid" : "unpaid"), style: "margin-left:10px" })),
+      can("orders:update") ? el("section", {}, el("h3", { textContent: t("board.move") }), transitions, paidBtn) : null,
       el("section", {}, el("dl", { className: "kv" },
-        ...kv("Оформлен", new Date(o.created_at).toLocaleString("ru-RU", { dateStyle: "medium", timeStyle: "short" })),
-        ...kv("Клиент", [o.customer, o.phone].filter(Boolean).join(" ") || "—"),
-        ...kv("Получатель", o.recipient),
-        ...kv("Доставка", o.address ? o.address + (o.delivery_time ? ", " + o.delivery_time : "") : "самовывоз"),
-        ...kv("Комментарий", o.comment))),
-      o.whatsapp ? el("a", { className: "btn wa", href: o.whatsapp, target: "_blank", rel: "noopener noreferrer", textContent: "📲 Написать в WhatsApp" }) : null,
-      o.card_text ? el("section", {}, el("h3", { textContent: "Открытка" }), el("div", { className: "quote", textContent: `«${o.card_text}»` })) : null,
-      el("section", {}, el("h3", { textContent: "Состав" }), el("table", { className: "lines" },
+        ...kv(t("th.created"), new Date(o.created_at).toLocaleString(I18n.locale, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })),
+        ...kv(t("th.customer"), [o.customer, o.phone].filter(Boolean).join(" ") || "—"),
+        ...kv(t("order.recipient"), o.recipient),
+        ...kv(t("th.delivery"), o.address ? o.address + (o.delivery_time ? ", " + o.delivery_time : "") : t("pickup")),
+        ...kv(t("order.comment"), o.comment))),
+      o.whatsapp ? el("a", { className: "btn sm wa", href: o.whatsapp, target: "_blank", rel: "noopener noreferrer", textContent: t("order.whatsapp") }) : null,
+      o.card_text ? el("section", {}, el("h3", { textContent: t("order.card") }), el("div", { className: "quote", textContent: `«${o.card_text}»` })) : null,
+      el("section", {}, el("h3", { textContent: t("th.items") }), el("table", { className: "lines" },
         el("tbody", {},
           ...o.lines.map(l => el("tr", {},
-            el("td", { textContent: l.name, style: "white-space:normal" }),
+            el("td", { textContent: l.name }),
             el("td", { className: "num", textContent: `${fmt.format(l.quantity)} ${l.unit}` }),
             el("td", { className: "num", textContent: l.amount != null ? money(l.amount) : "—" }))),
-          el("tr", {}, el("td", {}, el("b", { textContent: "Итого" })), el("td"), el("td", { className: "num" }, el("b", { textContent: money(o.total) })))))),
-      el("section", {}, el("h3", { textContent: "История" }), el("ul", { className: "timeline" },
+          el("tr", {}, el("td", {}, el("b", { textContent: t("order.sum") })), el("td"), el("td", { className: "num" }, el("b", { textContent: money(o.total) })))))),
+      el("section", {}, el("h3", { textContent: t("order.history") }), el("ul", { className: "timeline" },
         ...(o.history || []).slice().reverse().map(h => el("li", {},
-          el("span", { textContent: h.field === "status" ? h.value : "Оплата: " + h.value }),
-          el("div", { className: "when", textContent: new Date(h.at).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + (h.by ? " · " + h.by : "") }))))),
-    );
+          el("span", { textContent: h.field === "status" ? stName(h.raw) : t("order.payment", { value: t(h.raw === "1" ? "paid" : "unpaid") }) }),
+          el("div", { className: "when", textContent: new Date(h.at).toLocaleString(I18n.locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + (h.by ? " · " + h.by : "") }))))),
+    ].filter(Boolean));
     render();
   }
 
@@ -253,9 +252,8 @@
   (async () => {
     try { session = await Session.me(); } catch { return; }
     currency = session.currency || currency;
-    const links = [{ href: "/", text: can("analytics:read") ? "📊 Аналитика" : "📋 Список заказов" }];
-    if (can("users:manage")) links.push({ href: "/admin/users", text: "👥 Сотрудники" });
-    Session.renderUser($("user"), session, { links });
+    Session.renderShell(session);
+    document.title = `${t("nav.board")} · Флорачек`;
     document.body.classList.remove("booting");
     load();
   })();

@@ -4,44 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Флорачек · Доска заказов</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<title>Флорачек</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e0527a'/><circle cx='16' cy='16' r='6' fill='%23fff'/></svg>">
 <link rel="stylesheet" href="/static/panel.css">
+<script src="/static/theme.js"></script>
 </head>
 <body class="booting">
-<header>
-  <div class="bar">
-    <div class="brand"><span class="logo">🌷</span><div>Флорачек<small>Доска заказов</small></div></div>
-    <div class="tools" id="user"></div>
-  </div>
-  <div class="bar sub">
-    <div class="filters">
-      <input type="search" id="q" placeholder="Поиск: №, клиент, телефон, адрес, состав" aria-label="Поиск по заказам">
-      <label class="chk"><input type="checkbox" id="fUnpaid"> не оплачены</label>
-      <label class="chk"><input type="checkbox" id="fToday"> к выдаче сегодня</label>
-    </div>
+<div class="page">
+  <header class="head">
+    <h1 data-i18n="board.title"></h1>
     <div class="tools">
-      <span class="hint">Выполненные и отменённые за</span>
-      <div class="mini-seg" id="days" role="group" aria-label="Период для завершённых">
-        <button data-d="1">сегодня</button><button data-d="7" aria-pressed="true">7 дней</button><button data-d="30">30 дней</button>
-      </div>
       <span class="updated" id="updated"></span>
-      <button class="btn" id="refresh" title="Обновить">↻</button>
+      <button class="btn" id="refresh" data-i18n="refresh"></button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="board-main">
-  <div class="notice err" id="error" hidden role="alert"></div>
-  <p class="hint board-help">Перетащите карточку в другую колонку, чтобы сменить статус, или откройте её и выберите переход. Изменения сразу видят бот и общий чат.</p>
-  <div class="kanban" id="kanban"></div>
-</main>
+  <main>
+    <div class="notice err" id="error" hidden role="alert"></div>
+    <div class="filters">
+      <input type="search" id="q" data-i18n-ph="board.search" data-i18n-aria="search.label">
+      <label class="chk"><input type="checkbox" id="fUnpaid"> <span data-i18n="board.unpaid"></span></label>
+      <label class="chk"><input type="checkbox" id="fToday"> <span data-i18n="board.today"></span></label>
+      <span class="spacer"></span>
+      <span class="hint" data-i18n="board.finished"></span>
+      <div class="mini-seg" id="days" role="group" data-i18n-aria="board.finished">
+        <button data-d="1" data-i18n="board.d1"></button><button data-d="7" aria-pressed="true" data-i18n="period.7"></button><button data-d="30" data-i18n="period.30"></button>
+      </div>
+    </div>
+    <p class="hint board-help" data-i18n="board.help"></p>
+    <div class="kanban" id="kanban"></div>
+  </main>
+</div>
 
 <div id="drawerRoot">
   <div class="drawer-bg" id="drawerBg"></div>
-  <aside class="drawer" id="drawer" aria-label="Карточка заказа"></aside>
+  <aside class="drawer" id="drawer" data-i18n-aria="order.label"></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/i18n.js" defer></script>
 <script src="/static/session.js" defer></script>
 <script src="/static/board.js" defer></script>
 </body>

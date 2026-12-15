@@ -73,6 +73,7 @@ def order_json(order: dict, history: list[dict] | None = None) -> dict:
             "field": h["field"],
             "value": STATUSES.get(h["value"], h["value"]) if h["field"] == "status"
             else ("оплачен" if h["value"] == "1" else "не оплачен"),
+            "raw": h["value"],  # ключ статуса или 1/0: сайт переводит его на язык сотрудника
             "at": h["changed_at"].isoformat(timespec="minutes"),
             "by": h["changed_by"] or "",
         } for h in history]
@@ -216,7 +217,7 @@ def make_app(store: OrderStore, auth: Auth, notifier: TelegramNotifier | None = 
             if not stats["kpi"]["orders"]:
                 raise ApiError(400, "За этот период нет заказов — анализировать нечего", "no_data")
             text = summary(stats, CURRENCY["symbol"], PERIOD_LABELS[data.period])
-            chunks = analyst.analyze(text)
+            chunks = analyst.analyze(text) if data.lang == "ru" else analyst.analyze(text, data.lang)
             try:
                 first = await anext(chunks)  # ошибку Ollama показываем обычным JSON, пока ответ не начат
             except AIUnavailable as e:

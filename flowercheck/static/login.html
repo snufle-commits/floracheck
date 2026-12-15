@@ -4,53 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Флорачек · Вход</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<title>Флорачек</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e0527a'/><circle cx='16' cy='16' r='6' fill='%23fff'/></svg>">
 <link rel="stylesheet" href="/static/auth.css">
+<script src="/static/theme.js"></script>
 </head>
 <body>
-<div class="shell">
-  <aside class="aside">
-    <i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i>
-    <div class="brand"><span class="logo">🌷</span>Флорачек</div>
-    <h1>Заказы, статусы и выручка магазина — в одном окне</h1>
-    <p>Голосовые заказы из Telegram превращаются в счета, а здесь команда следит за сборкой, доставкой и оплатой.</p>
-    <ul class="roles">
-      <li><span>🌷</span><span><b>Флорист</b><small>Что собрать сегодня и к какому времени</small></span></li>
-      <li><span>📊</span><span><b>Менеджер</b><small>Выручка, средний чек, популярные букеты, выгрузка</small></span></li>
-      <li><span>🛡</span><span><b>Администратор</b><small>Сотрудники, роли и доступ</small></span></li>
-    </ul>
-    <div class="secure">🔒 Сессия защищена: JWT в HttpOnly-cookie, вход ограничен по попыткам</div>
-  </aside>
-
-  <main class="main">
-    <div class="card">
-      <div class="checking" id="checking"><span class="spinner"></span>Проверяем вход…</div>
-      <div id="loginBox" hidden>
-        <h2>Вход в панель</h2>
-        <p class="lead">Войдите под своей учётной записью сотрудника.</p>
-        <form id="form" method="post" novalidate>
-          <div class="field">
-            <label for="username">Логин</label>
-            <div class="control"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" aria-describedby="username-err" autofocus></div>
-            <div class="err" id="username-err"></div>
+<header class="top"><b>Флорачек</b><div class="switches"><div data-theme-switch></div><div data-lang-switch></div></div></header>
+<main>
+  <div class="card">
+    <div class="checking" id="checking"><span class="spinner"></span><span data-i18n="auth.checking"></span></div>
+    <div id="loginBox" hidden>
+      <h1 data-i18n="auth.loginTitle"></h1>
+      <p class="lead" data-i18n="auth.loginLead"></p>
+      <form id="form" method="post" novalidate>
+        <div class="field">
+          <label for="username" data-i18n="auth.username"></label>
+          <div class="control"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" aria-describedby="username-err" autofocus></div>
+          <div class="err" id="username-err"></div>
+        </div>
+        <div class="field">
+          <label for="password" data-i18n="auth.password"></label>
+          <div class="control has-toggle">
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-err">
+            <button class="toggle" type="button" data-for="password" data-i18n-aria="auth.show" aria-pressed="false"></button>
           </div>
-          <div class="field">
-            <label for="password">Пароль</label>
-            <div class="control has-toggle">
-              <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-err">
-              <button class="toggle" type="button" data-for="password" aria-label="Показать пароль" aria-pressed="false"></button>
-            </div>
-            <div class="err" id="password-err"></div>
-          </div>
-          <div class="note error" id="formError" role="alert"></div>
-          <button class="submit" id="submit" type="submit">Войти</button>
-        </form>
-        <p class="foot">Нет учётной записи? <a href="/register">Зарегистрироваться</a></p>
-      </div>
+          <div class="err" id="password-err"></div>
+        </div>
+        <div class="note error" id="formError" role="alert"></div>
+        <button class="submit" id="submit" type="submit" data-i18n="auth.submit"></button>
+      </form>
+      <p class="foot"><span data-i18n="auth.noAccount"></span> <a href="/register" data-i18n="auth.register"></a></p>
     </div>
-  </main>
-</div>
+  </div>
+</main>
+<script src="/static/i18n.js" defer></script>
 <script src="/static/session.js" defer></script>
 <script src="/static/auth.js" defer></script>
 </body>

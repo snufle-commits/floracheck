@@ -2,6 +2,7 @@
  * Текст из ответов сервера выводится через textContent: HTML в нём не исполняется. */
 (() => {
   const $ = id => document.getElementById(id);
+  const t = I18n.t;
   const form = $("form");
   const isRegister = !!$("password2");
   const SAFE_NEXT = ["/", "/board", "/admin/users"];  // тот же белый список, что на сервере
@@ -18,7 +19,7 @@
       input.type = show ? "text" : "password";
       btn.innerHTML = show ? EYE_OFF : EYE;
       btn.setAttribute("aria-pressed", String(show));
-      btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
+      btn.setAttribute("aria-label", t(show ? "auth.hide" : "auth.show"));
     });
   });
 
@@ -67,15 +68,15 @@
       e.preventDefault();
       clearErrors();
       const username = form.username.value.trim(), password = form.password.value;
-      if (!username) setError("username", "Введите логин");
-      if (!password) setError("password", "Введите пароль");
+      if (!username) setError("username", t("auth.enterLogin"));
+      if (!password) setError("password", t("auth.enterPassword"));
       if (!username || !password) return form.querySelector('[aria-invalid="true"]').focus();
-      busy(true, "Входим…");
+      busy(true, t("auth.signing"));
       try {
         await Session.api("/api/auth/login", { method: "POST", body: { username, password }, noRetry: true });
         location.replace(next);
       } catch (err) {
-        busy(false, "Войти");
+        busy(false, t("auth.submit"));
         form.password.value = "";
         showServerErrors(err);
         if (err.code === "bad_credentials") form.password.focus();
@@ -118,18 +119,18 @@
       role: form.role.value,
     };
     const errors = {};
-    if (v.full_name.length < 2) errors.full_name = "Укажите имя и фамилию";
-    else if (!NAME_RE.test(v.full_name)) errors.full_name = "Только буквы, пробел, дефис и апостроф";
-    if (!LOGIN_RE.test(v.username)) errors.username = v.username.length < 3 ? "Не короче 3 символов" : "Латиница, цифры, точка, дефис и _";
+    if (v.full_name.length < 2) errors.full_name = t("v.name");
+    else if (!NAME_RE.test(v.full_name)) errors.full_name = t("v.nameChars");
+    if (!LOGIN_RE.test(v.username)) errors.username = t(v.username.length < 3 ? "v.min3" : "v.userChars");
     const digits = v.phone.replace(/\D/g, "");
-    if (v.phone && (digits.length < 10 || digits.length > 15 || /[^\d\s()+\-]/.test(v.phone))) errors.phone = "Номер в формате +7 7XX XXX XX XX";
+    if (v.phone && (digits.length < 10 || digits.length > 15 || /[^\d\s()+\-]/.test(v.phone))) errors.phone = t("v.phone");
     const checks = passwordChecks(v.password, v.username);
-    if (!checks.length) errors.password = "Не короче 8 символов";
-    else if (!checks.letter || !checks.digit) errors.password = "Нужны буква и цифра";
-    else if (!checks.login) errors.password = "Пароль не должен содержать логин";
-    else if (COMMON.includes(v.password.toLowerCase())) errors.password = "Слишком простой пароль";
-    if (form.password2.value !== v.password) errors.password2 = "Пароли не совпадают";
-    if (!["florist", "manager", "admin"].includes(v.role)) errors.role = "Выберите роль";
+    if (!checks.length) errors.password = t("v.min8");
+    else if (!checks.letter || !checks.digit) errors.password = t("v.letterDigit");
+    else if (!checks.login) errors.password = t("v.hasLogin");
+    else if (COMMON.includes(v.password.toLowerCase())) errors.password = t("v.simple");
+    if (form.password2.value !== v.password) errors.password2 = t("v.match");
+    if (!["florist", "manager", "admin"].includes(v.role)) errors.role = t("v.role");
     if (!v.phone) delete v.phone;
     return { values: v, errors };
   }
@@ -142,15 +143,15 @@
       if (setup.first_user && setup.local) {
         firstUser = true;
         note.className = "note info";
-        note.textContent = "👑 Вы первый сотрудник: учётная запись сразу станет администратором. Остальных вы подтвердите сами.";
+        note.textContent = t("auth.firstUser");
         form.querySelectorAll('[name="role"]').forEach(r => { r.checked = r.value === "admin"; r.disabled = r.value !== "admin"; });
-        $("submit").textContent = "Создать администратора";
+        $("submit").textContent = t("auth.createAdmin");
       } else if (setup.first_user) {
         note.className = "note warn";
-        note.textContent = "Администратора ещё нет. Первую учётную запись создают на компьютере магазина (http://127.0.0.1) или командой python -m flowercheck.users create-admin.";
+        note.textContent = t("auth.noAdmin");
       } else {
         note.className = "note";
-        note.textContent = "ℹ️ После отправки заявку подтвердит администратор — тогда можно будет войти.";
+        note.textContent = t("auth.approval");
       }
     } catch {}
 
@@ -168,12 +169,12 @@
         Object.entries(errors).forEach(([k, m]) => setError(k, m));
         return form.querySelector('[aria-invalid="true"]')?.focus();
       }
-      const label = firstUser ? "Создать администратора" : "Отправить заявку";
-      busy(true, "Отправляем…");
+      const label = t(firstUser ? "auth.createAdmin" : "auth.send");
+      busy(true, t("auth.sending"));
       try {
         const res = await Session.api("/api/auth/register", { method: "POST", body: values, noRetry: true });
         if (res.status === "active") return location.replace("/");
-        $("doneText").textContent = `${values.full_name}, заявка на роль «${{ florist: "Флорист", manager: "Менеджер", admin: "Администратор" }[values.role]}» у администратора. Как только он подтвердит доступ, войдите с логином ${values.username}.`;
+        $("doneText").textContent = t("auth.done", { name: values.full_name, role: t("role." + values.role), login: values.username });
         $("formCard").hidden = true;
         $("doneCard").hidden = false;
       } catch (err) {

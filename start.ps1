@@ -72,7 +72,12 @@ if ($Stop) { docker compose down; Say "Остановлено. Данные ба
 if ($Logs) { docker compose logs -f --tail 50 bot web; exit 0 }
 
 # --- 2. Движок Docker запущен? --------------------------------------------------------
-function Test-Engine { docker info *> $null; return $LASTEXITCODE -eq 0 }
+function Test-Engine {
+    # Windows PowerShell 5.1: при "Stop" перенаправленный stderr docker обрывает скрипт
+    $ErrorActionPreference = "Continue"
+    docker info *> $null
+    return $LASTEXITCODE -eq 0
+}
 if (-not (Test-Engine)) {
     $desktop = "C:\Program Files\Docker\Docker\Docker Desktop.exe"
     if (-not (Test-Path $desktop)) { Fail "Не найден Docker Desktop: $desktop" }
